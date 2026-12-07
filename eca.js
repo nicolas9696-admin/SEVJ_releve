@@ -373,15 +373,6 @@ const S = s => (window.pdfSafe ? pdfSafe(s) : String(s||'')).replace(/≥/g,'>='
 
 function imgDims(data){ return new Promise(res=>{ const i=new Image(); i.onload=()=>res({w:i.naturalWidth,h:i.naturalHeight}); i.onerror=()=>res({w:4,h:3}); i.src=data; }); }
 
-/* pictogramme d'état dessiné (la police standard n'a pas ces glyphes) */
-function pastille(doc, x, y, s, r){
-  r=r||2.2; const col=C[s]||C.na;
-  doc.setFillColor(...col); doc.circle(x, y, r, 'F');
-  doc.setDrawColor(255,255,255); doc.setLineWidth(r*0.28);
-  if(s==='ok'){ doc.line(x-r*0.5,y, x-r*0.1,y+r*0.42); doc.line(x-r*0.1,y+r*0.42, x+r*0.55,y-r*0.45); }
-  else { doc.line(x-r*0.5,y,x+r*0.5,y); }
-}
-
 async function buildPdf(d){
   const { jsPDF } = window.jspdf;
   const doc=new jsPDF({unit:'mm', format:'a4', compress:true});
@@ -540,10 +531,12 @@ async function buildPdf(d){
   para('Envoi par e-mail à '+ECA_MAIL+(d.fin?', au plus tard le '+dCH(addMonths(d.fin,6))+' (6 mois après la fin des travaux).':', au plus tard 6 mois après la fin des travaux.')+' Un dossier incomplet, non daté ou non signé est renvoyé.', {sz:9});
   { const P=piecesDossier(d).map(p=> p.par!=='Annexe' ? p : Object.assign({}, p, {par: d.annexes ? noAnnexe(p.k) : 'Joint au dossier'}));
     table(Object.assign({}, tblBase, { head:[['','Pièce','Fourni par']],
-      body:P.map(p=>[{content:'', _s:p.s}, p.t, p.par]),
+      body:P.map(p=>[{content:'', _case:1}, p.t, p.par]),
       columnStyles:{0:{cellWidth:9}, 1:{cellWidth:CW-9-42}, 2:{cellWidth:42}},
-      didDrawCell:sd=>{ if(sd.section==='body' && sd.column.index===0 && sd.cell.raw && sd.cell.raw._s)
-        pastille(doc, sd.cell.x+sd.cell.width/2, sd.cell.y+sd.cell.height/2, sd.cell.raw._s, 1.7); } }));
+      /* case vide, à cocher au stylo après impression */
+      didDrawCell:sd=>{ if(sd.section==='body' && sd.column.index===0 && sd.cell.raw && sd.cell.raw._case){
+        const k=3.4; doc.setDrawColor(...C.navy); doc.setLineWidth(0.3);
+        doc.rect(sd.cell.x+(sd.cell.width-k)/2, sd.cell.y+(sd.cell.height-k)/2, k, k); } } }));
   }
 
   /* ---------- en-têtes / pieds sur toutes les pages ---------- */
