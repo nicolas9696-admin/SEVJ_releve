@@ -420,6 +420,40 @@ body:not(.sch3) .sch3-only{display:none}
 .tile-oibt   .ic{background:linear-gradient(135deg,#1c8f7a,#0e5c4e)}
 .tile-listing .ic{background:linear-gradient(135deg,#c79a2e,#8a6410)}
 .tile-ft     .ic{background:linear-gradient(135deg,#3d7ea6,#1d4a66)}
+/* ---------- Subvention ECA ---------- */
+.tile-eca .ic{background:linear-gradient(135deg,#e0a25c,#b5651d)}
+.eca-h4{margin:16px 0 8px; font-size:13.5px; color:var(--navy); border-top:1px solid var(--line); padding-top:12px}
+.grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
+.eca-auto{background:#fff6dc !important; border-color:#e0a25c !important}
+.eca-auto-legend{background:#fff6dc; border:1px solid #e0a25c; border-radius:5px; padding:0 5px}
+.eca-docs{display:grid; gap:8px}
+.eca-doc{border:1px solid var(--line); border-left:5px solid var(--line); border-radius:12px; padding:9px 10px; background:var(--rowbg,#fbfdff)}
+.eca-doc.on{border-left-color:var(--ok)}
+.eca-doc-h{display:flex; justify-content:space-between; gap:8px; align-items:baseline; font-size:14px; color:var(--navy)}
+.eca-doc-name{font-size:11.5px; color:var(--mut); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:55%}
+.eca-doc-a{display:flex; gap:8px; margin-top:6px}
+.eca-doc-a .add{margin:0; flex:1; padding:8px; font-size:13px; border-style:solid}
+.eca-doc-rm{border:1px solid var(--line); background:transparent; color:var(--danger); border-radius:10px; padding:0 12px; font-weight:700; cursor:pointer}
+.eca-doc-msg{font-size:12px; color:var(--mut); margin-top:5px}
+.eca-doc-msg:empty{display:none}
+.eca-doc-f{margin-top:8px}
+.eca-doc-f input{padding:8px; font-size:14px}
+.eca-grid .eca-ph{aspect-ratio:auto}
+.eca-grid .eca-ph img{aspect-ratio:1}
+.eca-grid .eca-ph input{border:none; border-top:1px solid var(--line); border-radius:0; padding:5px 6px; font-size:12px}
+.eca-big{background:var(--navy); color:#fff; border-radius:12px; padding:14px; border-left:6px solid #e0a25c}
+.eca-big span{display:block; font-size:12px; opacity:.8}
+.eca-big b{display:block; font-size:26px; margin:2px 0}
+.eca-big small{font-size:12px; opacity:.85}
+.eca-kpi{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:8px 0}
+.eca-kpi div{background:var(--bg); border-radius:10px; padding:8px; text-align:center}
+.eca-kpi span{display:block; font-size:11px; color:var(--mut)}
+.eca-kpi b{font-size:13.5px; color:var(--navy)}
+.eca-chk{list-style:none; padding:0; margin:8px 0 0; font-size:13px}
+.eca-chk li{padding:7px 2px; border-bottom:1px solid var(--line)}
+.eca-chk li small{display:block; color:var(--mut); font-size:11.5px; margin-left:22px}
+.eca-chk li.ko{color:var(--danger)}
+
 /* ---------- Fiche de travail : aperçu (image du PDF rempli) ---------- */
 .ftwarn{margin-top:8px; padding:9px 11px; border-radius:9px; font-size:12.5px; font-weight:600;
   color:#8a2b2b; background:#fdecec; border:1px solid #f0b9b9}
@@ -856,6 +890,13 @@ body:not(.sch3) .sch3-only{display:none}
           <path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 15.5h7M9 19h4"/>
         </svg></span>
         <span class="tx"><span class="t">Fiche de travail</span><span class="d">Travaux courants : adresses, heures, matériel, contrôle → PDF</span></span>
+      </button>
+      <button type="button" class="tile tile-eca" data-goto="eca">
+        <span class="ic"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2.5l7 3v6c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10v-6z"/><path d="M12.8 7l-3 5.2h3.2L11 17"/>
+        </svg></span>
+        <span class="tx"><span class="t">Subvention ECA</span><span class="d">Sécurisation électrique : photos, offre, facture, protocole → rapport + dossier PDF</span></span>
+        <span class="arrow">→</span>
       </button>
       <button type="button" class="tile tile-listing" data-goto="listing">
         <span class="ic"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1633,6 +1674,175 @@ body:not(.sch3) .sch3-only{display:none}
 
   </div><!-- /#tabListing -->
 
+  <!-- ================= ONGLET SUBVENTION ECA ================= -->
+  <div id="tabEca" hidden>
+
+    <section class="card">
+      <h2><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l7 3v6c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10v-6z"/><path d="M12.8 7l-3 5.2h3.2L11 17"/></svg></span> Programme ECA « Sécurisation électrique »</h2>
+      <div class="body">
+        <p class="hint" style="margin-bottom:6px">Rapport technique pour une demande ECA <b>« Sécurisation électrique »</b> (suppression du <b>schéma III</b> / remplacement des <b>conducteurs textile ou plastique</b>). Le rapport <b>documente</b> les travaux : c'est l'<b>ECA</b> qui décide de l'éligibilité et du montant, sur la base des pièces jointes. Demande <b>après les travaux</b>, au plus tard <b>6 mois</b> après leur fin.</p>
+        <p class="hint" style="margin:0">Charge les PDF, prends les photos, vérifie les champs <span class="eca-auto-legend">surlignés</span> (remplis automatiquement) → un seul PDF : <b>rapport SEVJ + annexes</b>.</p>
+        <div style="display:flex; gap:8px; margin-top:12px">
+          <button class="add" id="ecaBackupExport" type="button" style="border-style:solid; margin:0; flex:1">💾 Sauvegarder (.SEVJ)</button>
+          <input id="ecaBackupImport" type="file" accept=".sevj,application/json,.json" style="display:none">
+          <button class="add" id="ecaBackupImportBtn" type="button" style="border-style:solid; margin:0; flex:1">📂 Restaurer (.SEVJ)</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card req" data-reqeca="docs">
+      <h2><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg></span> Documents (PDF)</h2>
+      <div class="body">
+        <p class="hint">Chaque PDF chargé est joint en <b>annexe</b> du rapport (tamponné « Annexe n »). Les infos lisibles remplissent les <b>champs vides</b>.</p>
+        <div class="eca-docs">
+          <div class="eca-doc" data-eca-doc="offre"><div class="eca-doc-h"><b>Offre</b><span class="eca-doc-name"></span></div><input type="file" accept="application/pdf,.pdf" hidden><div class="eca-doc-a"><button type="button" class="add eca-doc-btn">📄 Charger</button><button type="button" class="eca-doc-rm" hidden>Retirer</button></div><div class="grid eca-doc-f"><div><label class="fld" for="ecaOffNo">N°</label><input id="ecaOffNo" type="text" autocomplete="off"></div><div><label class="fld" for="ecaOffDate">Date</label><input id="ecaOffDate" type="date"></div></div><div class="eca-doc-msg"></div></div>
+          <div class="eca-doc" data-eca-doc="facture"><div class="eca-doc-h"><b>Facture finale</b><span class="eca-doc-name"></span></div><input type="file" accept="application/pdf,.pdf" hidden><div class="eca-doc-a"><button type="button" class="add eca-doc-btn">📄 Charger</button><button type="button" class="eca-doc-rm" hidden>Retirer</button></div><div class="grid eca-doc-f"><div><label class="fld" for="ecaFacNo">N°</label><input id="ecaFacNo" type="text" autocomplete="off"></div><div><label class="fld" for="ecaFacDate">Date</label><input id="ecaFacDate" type="date"></div></div><div class="eca-doc-msg"></div></div>
+          <div class="eca-doc" data-eca-doc="oibt"><div class="eca-doc-h"><b>Dernier rapport OIBT</b><span class="eca-doc-name"></span></div><input type="file" accept="application/pdf,.pdf" hidden><div class="eca-doc-a"><button type="button" class="add eca-doc-btn">📄 Charger</button><button type="button" class="eca-doc-rm" hidden>Retirer</button></div><div class="eca-doc-msg"></div></div>
+          <div class="eca-doc" data-eca-doc="protocole"><div class="eca-doc-h"><b>Protocole d'essai et de mesure</b><span class="eca-doc-name"></span></div><input type="file" accept="application/pdf,.pdf" hidden><div class="eca-doc-a"><button type="button" class="add eca-doc-btn">📄 Charger</button><button type="button" class="eca-doc-rm" hidden>Retirer</button></div><button type="button" class="add" id="ecaProtoApp" style="border-style:solid; margin:6px 0 0; padding:8px; font-size:13px">⤵ Joindre le protocole saisi dans l'app (📟)</button><div class="eca-doc-msg"></div></div>
+          <div class="eca-doc" data-eca-doc="rasi"><div class="eca-doc-h"><b>RaSi de l'organe de contrôle</b><span class="eca-doc-name"></span></div><input type="file" accept="application/pdf,.pdf" hidden><div class="eca-doc-a"><button type="button" class="add eca-doc-btn">📄 Charger</button><button type="button" class="eca-doc-rm" hidden>Retirer</button></div><div class="eca-doc-msg"></div></div>
+          <div class="eca-doc" data-eca-doc="paiement"><div class="eca-doc-h"><b>Justificatif de paiement</b><span class="eca-doc-name"></span></div><input type="file" accept="application/pdf,.pdf" hidden><div class="eca-doc-a"><button type="button" class="add eca-doc-btn">📄 Charger</button><button type="button" class="eca-doc-rm" hidden>Retirer</button></div><div class="eca-doc-msg"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card req" data-reqeca="objet">
+      <h2><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span> Objet concerné</h2>
+      <div class="body">
+        <div class="grid">
+          <div><label class="fld" for="ecaRef">Référence SEVJ</label><input id="ecaRef" type="text" placeholder="INST-26-0000" autocomplete="off"></div>
+          <div><label class="fld" for="ecaAffect">Affectation</label><select id="ecaAffect"><option value=""></option><option>Habitation</option><option>Commerce</option><option>Artisanat</option><option>Agricole</option><option>Industriel</option><option>Mixte</option><option>Autre</option></select></div>
+        </div>
+        <div style="height:10px"></div>
+        <label class="fld" for="ecaObjet">Objet</label><input id="ecaObjet" type="text" placeholder="Assainissement schéma III — appartement 2ᵉ étage" autocomplete="off">
+        <div style="height:10px"></div>
+        <div class="grid">
+          <div><label class="fld" for="ecaObjAdr">Adresse</label><input id="ecaObjAdr" type="text" autocomplete="off"></div>
+          <div><label class="fld" for="ecaObjNpa">NPA Localité</label><input id="ecaObjNpa" type="text" placeholder="1347 Le Sentier" autocomplete="off"></div>
+        </div>
+        <div style="height:10px"></div>
+        <div class="grid">
+          <div><label class="fld" for="ecaNoEca">N° ECA du bâtiment</label><input id="ecaNoEca" type="text" autocomplete="off"></div>
+          <div><label class="fld" for="ecaPolice">N° de police ECA <span style="color:var(--danger)">*</span></label><input id="ecaPolice" type="text" autocomplete="off"></div>
+        </div>
+        <div style="height:10px"></div>
+        <div class="grid">
+          <div><label class="fld" for="ecaParcelle">N° de parcelle</label><input id="ecaParcelle" type="text" autocomplete="off"></div>
+          <div><label class="fld" for="ecaNbLog">Logements / tableaux concernés</label><input id="ecaNbLog" type="text" autocomplete="off"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span> Demandeur</h2>
+      <div class="body">
+        <label class="fld" for="ecaReqNom">Nom, prénom / entité</label><input id="ecaReqNom" type="text" autocomplete="off">
+        <div style="height:10px"></div>
+        <div class="grid">
+          <div><label class="fld" for="ecaReqAdr">Adresse</label><input id="ecaReqAdr" type="text" autocomplete="off"></div>
+          <div><label class="fld" for="ecaReqNpa">NPA Localité</label><input id="ecaReqNpa" type="text" autocomplete="off"></div>
+        </div>
+        <div style="height:10px"></div>
+        <div class="grid">
+          <div><label class="fld" for="ecaReqTel">Téléphone</label><input id="ecaReqTel" type="text" inputmode="tel" autocomplete="off"></div>
+          <div><label class="fld" for="ecaReqMail">E-mail</label><input id="ecaReqMail" type="text" inputmode="email" autocomplete="off"></div>
+        </div>
+        <div style="height:10px"></div>
+        <div class="grid">
+          <div><label class="fld" for="ecaStatut">Statut</label><select id="ecaStatut"><option value=""></option><option>Propriétaire</option><option>Locataire</option><option>Exploitant</option></select></div>
+          <div><label class="fld" for="ecaTva">Commune : récupération TVA</label><select id="ecaTva"><option value="">Sans objet</option><option>Oui</option><option>Non</option></select></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M4.6 7.5l3.5 2M15.9 14.5l3.5 2M4.6 16.5l3.5-2M15.9 9.5l3.5-2"/><circle cx="12" cy="12" r="2.5"/></svg></span> Situation avant travaux</h2>
+      <div class="body">
+        <div class="chk"><input id="ecaSch3" type="checkbox"><label for="ecaSch3">Schéma III (neutre faisant office de PE)</label></div>
+        <div class="chk"><input id="ecaTextile" type="checkbox"><label for="ecaTextile">Conducteurs à isolation textile / coton</label></div>
+        <div class="chk"><input id="ecaPlastique" type="checkbox"><label for="ecaPlastique">Conducteurs à isolation plastique ancienne</label></div>
+        <div style="height:8px"></div>
+        <label class="fld" for="ecaAnnee">Année de l'installation</label><input id="ecaAnnee" type="text" inputmode="numeric" autocomplete="off">
+        <div style="height:10px"></div>
+        <label class="fld" for="ecaDescAvant">Description de l'installation existante</label>
+        <textarea id="ecaDescAvant" placeholder="Introduction, tableau existant, étendue concernée…"></textarea>
+        <h4 class="eca-h4">Dernier rapport de contrôle OIBT</h4>
+        <div class="grid">
+          <div><label class="fld" for="ecaOibtDate">Date du contrôle</label><input id="ecaOibtDate" type="date"></div>
+          <div><label class="fld" for="ecaOibtNo">N° du rapport</label><input id="ecaOibtNo" type="text" autocomplete="off"></div>
+        </div>
+        <div style="height:10px"></div>
+        <label class="fld" for="ecaOibtOrgane">Organe de contrôle</label><input id="ecaOibtOrgane" type="text" autocomplete="off">
+        <div style="height:10px"></div>
+        <label class="fld" for="ecaOibtDefauts">Défauts relevés (extrait)</label><textarea id="ecaOibtDefauts" placeholder="Reprendre les points du rapport qui mentionnent le schéma III / les conducteurs"></textarea>
+        <h4 class="eca-h4">Photos avant travaux <span data-eca-count="avant"></span></h4>
+        <input type="file" accept="image/*" multiple hidden data-eca-photo="avant">
+        <button type="button" class="add" data-eca-photobtn="avant">📷 Ajouter des photos avant</button>
+        <div class="photo-grid eca-grid" data-eca-grid="avant"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span> Travaux réalisés</h2>
+      <div class="body">
+        <div class="grid">
+          <div><label class="fld" for="ecaDebut">Début des travaux</label><input id="ecaDebut" type="date"></div>
+          <div><label class="fld" for="ecaFin">Fin des travaux</label><input id="ecaFin" type="date"></div>
+        </div>
+        <p class="hint" id="ecaDelai" style="margin:6px 0 0"></p>
+        <h4 class="eca-h4">Photos après travaux <span data-eca-count="apres"></span></h4>
+        <input type="file" accept="image/*" multiple hidden data-eca-photo="apres">
+        <button type="button" class="add" data-eca-photobtn="apres">📷 Ajouter des photos après</button>
+        <div class="photo-grid eca-grid" data-eca-grid="apres"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a8 8 0 0 1 16 0"/><path d="M12 14l4-4"/><path d="M3 18h18"/></svg></span> Vérification &amp; contrôle final</h2>
+      <div class="body">
+        <h4 class="eca-h4" style="margin-top:0">Première vérification SEVJ (OIBT art. 24)</h4>
+        <p class="hint">Le <b>protocole d'essai et de mesure</b> est joint en annexe (carte <b>Documents</b> : PDF ou protocole saisi dans l'app).</p>
+        <label class="fld" for="ecaProtoDate">Date de la vérification</label><input id="ecaProtoDate" type="date">
+        <h4 class="eca-h4">Contrôle final — organe de contrôle</h4>
+        <p class="hint">Le <b>rapport de sécurité (RaSi)</b> est établi et fourni par l'<b>organe de contrôle</b>.</p>
+        <label class="fld" for="ecaCtrl">Organe de contrôle / contrôleur</label><input id="ecaCtrl" type="text" autocomplete="off">
+        <div style="height:10px"></div>
+        <div class="grid">
+          <div><label class="fld" for="ecaRasiNo">RaSi n°</label><input id="ecaRasiNo" type="text" autocomplete="off"></div>
+          <div><label class="fld" for="ecaRasiDate">Date du contrôle final</label><input id="ecaRasiDate" type="date"></div>
+        </div>
+        <h4 class="eca-h4">Entreprise (registre ESTI)</h4>
+        <div class="grid">
+          <div><label class="fld" for="ecaAutor">N° d'autorisation d'installer</label><input id="ecaAutor" type="text" autocomplete="off"></div>
+          <div><label class="fld" for="ecaResp">Responsable technique</label><input id="ecaResp" type="text" autocomplete="off"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h3M13 11h3M8 15h3M13 15h3M8 18.5h8"/></svg></span> Récapitulatif</h2>
+      <div class="body">
+        <div id="ecaRecap"></div>
+        <label class="fld" for="ecaRemarque" style="margin-top:12px">Remarques (dans le rapport)</label>
+        <textarea id="ecaRemarque"></textarea>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c3 0 3-10 6-10s3 10 6 10 3-4 6-4"/></svg></span> Signature &amp; export</h2>
+      <div class="body">
+        <div class="sig-box">
+          <div class="sig-lbl">Pour SEVJ <span id="ecaParName" class="pill">—</span></div>
+          <canvas class="sigpad" data-sig="eca" width="600" height="180"></canvas>
+          <button type="button" class="sig-clear" data-clear="eca">Effacer</button>
+        </div>
+        <div class="chk" style="margin-top:10px"><input id="ecaAnnexes" type="checkbox" checked><label for="ecaAnnexes">Joindre les PDF chargés en annexe (dossier complet en un fichier)</label></div>
+        <p class="hint" style="margin:4px 0 0">La signature n'est pas enregistrée. Le formulaire de demande ECA et la déclaration de conformité restent à signer à part.</p>
+      </div>
+    </section>
+
+  </div><!-- /#tabEca -->
+
+
 </main>
 
 <div class="bar" id="barReleve">
@@ -1658,6 +1868,10 @@ body:not(.sch3) .sch3-only{display:none}
 <div class="bar" id="barFt" hidden>
   <button class="btn-2" id="ftResetBtn">Réinitialiser</button>
   <button class="btn-main" id="ftGenBtn" disabled>Générer la fiche</button>
+</div>
+<div class="bar" id="barEca" hidden>
+  <button class="btn-2" id="ecaResetBtn">Réinitialiser</button>
+  <button class="btn-main" id="ecaGenBtn" disabled>Générer le rapport ECA</button>
 </div>
 <div class="bar" id="barListing" hidden>
   <button class="btn-2" id="lstResetBtn">Réinitialiser</button>
@@ -1724,6 +1938,7 @@ body:not(.sch3) .sch3-only{display:none}
   if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdf.worker.min.js';
 </script>
 <script src="materiel.js"></script>
+<script src="eca.js"></script>
 <script>
 /* =========================================================================
    CONFIG — Collaborateurs
@@ -3779,7 +3994,7 @@ function applyLogin(c){
   $('#loginBtn').style.display='none'; $('#logoutBtn').style.display='';
   const s=$('#collab'); const idx=COLLABORATORS.indexOf(c); if(s && idx>=0) s.value=String(idx);
   const u=$('#collabUser'); if(u) u.value=c.name;
-  buildRef(); updateReq(); updateRegMonteur(); updateRegieReq(); updateProtoMonteur(); updateProtoReq(); updateRMMonteur(); updateRMReq(); updateOibtReq(); updateListingMonteur(); updateListingReq();
+  buildRef(); updateReq(); updateRegMonteur(); updateRegieReq(); updateProtoMonteur(); updateProtoReq(); updateRMMonteur(); updateRMReq(); updateOibtReq(); updateListingMonteur(); updateListingReq(); if(window.ecaMajUser) ecaMajUser();
   if(OIBT && OIBT.pts && OIBT.pts.length) oibtRender();   // ré-applique le verrou des points selon le nouveau compte
 }
 async function doLogin(){
@@ -3803,7 +4018,7 @@ function doLogout(){
   const st=$('#stayLogged'); if(st) st.checked=false;
   $('#whoName').textContent='— non connecté —';
   $('#loginBtn').style.display=''; $('#logoutBtn').style.display='none';
-  $('#loginMsg').textContent=''; updateReq(); updateRegMonteur(); updateRegieReq(); updateProtoMonteur(); updateProtoReq(); updateRMMonteur(); updateRMReq(); updateOibtReq(); updateListingMonteur(); updateListingReq();
+  $('#loginMsg').textContent=''; updateReq(); updateRegMonteur(); updateRegieReq(); updateProtoMonteur(); updateProtoReq(); updateRMMonteur(); updateRMReq(); updateOibtReq(); updateListingMonteur(); updateListingReq(); if(window.ecaMajUser) ecaMajUser();
   if(OIBT && OIBT.pts && OIBT.pts.length) oibtRender();   // re-verrouille tout : plus personne n'est le validateur
 }
 
@@ -5330,6 +5545,7 @@ function downloadPDF(){
   if(window._lastDoc==='regie'){ const d=window._lastData||collectRegie(); downloadBlob(buildRegiePDF(d).output('blob'), regieFileName(d)); return; }
   if(window._lastDoc==='proto'){ const d=window._lastData||collectProto(); downloadBlob(buildProtoPDF(d).output('blob'), protoFileName(d)); return; }
   if(window._lastDoc==='rm'){ const d=window._lastData||collectRM(); downloadBlob(buildRMPDF(d).output('blob'), rmFileName(d)); return; }
+  if(window._lastDoc==='eca'){ ecaBlob().then(r=>downloadBlob(r.blob, r.name)).catch(e=>alert('Rapport indisponible : '+e.message)); return; }
   if(window._lastDoc==='ft'){ const d=window._lastData||collectFt();
     buildFtPdfBytes(d).then(b=>downloadBlob(new Blob([b],{type:'application/pdf'}), ftFileName(d)))
       .catch(e=>alert("Fiche indisponible : "+e.message));
@@ -5863,6 +6079,8 @@ async function sharePDF(){
     d = window._lastData || collectFt();
     name = ftFileName(d);
     blob = new Blob([await buildFtPdfBytes(d)], {type:'application/pdf'});
+  } else if(window._lastDoc==='eca'){
+    const r=await ecaBlob(); d={ref:r.ref}; name=r.name; blob=r.blob;
   } else if(window._lastDoc==='rm'){
     d = window._lastData || collectRM();
     name = rmFileName(d);
@@ -6235,12 +6453,12 @@ function resetRegie(){
 
 /* ---- Accueil / Fonctions ---- */
 let ACTIVE_TAB='releve';
-const TABS=['releve','regie','proto','rm','oibt','listing','ft'];
+const TABS=['releve','regie','proto','rm','oibt','listing','ft','eca'];
 const FUNC_TITLES={releve:'📋 Relevé chantier', regie:'🧾 Bon de régie',
                    proto:"📟 Protocole d'essai et de mesure", rm:'📄 Rapport de mesures',
-                   oibt:'✅ Rapport OIBT', listing:'🔖 Listing tableau'};
-const TAB_EL={releve:'#tabReleve', regie:'#tabRegie', proto:'#tabProto', rm:'#tabRM', oibt:'#tabOIBT', listing:'#tabListing', ft:'#tabFt'};
-const BAR_EL={releve:'#barReleve', regie:'#barRegie', proto:'#barProto', rm:'#barRM', oibt:'#barOIBT', listing:'#barListing', ft:'#barFt'};
+                   oibt:'✅ Rapport OIBT', listing:'🔖 Listing tableau', eca:'🛡️ Subvention ECA'};
+const TAB_EL={releve:'#tabReleve', regie:'#tabRegie', proto:'#tabProto', rm:'#tabRM', oibt:'#tabOIBT', listing:'#tabListing', ft:'#tabFt', eca:'#tabEca'};
+const BAR_EL={releve:'#barReleve', regie:'#barRegie', proto:'#barProto', rm:'#barRM', oibt:'#barOIBT', listing:'#barListing', ft:'#barFt', eca:'#barEca'};
 function showHome(){
   $('#homeScreen').hidden = false;
   const fb=$('#foldAllBtn'); if(fb) fb.hidden=true;
@@ -6317,6 +6535,7 @@ function setTab(t){
   if(ACTIVE_TAB==='oibt'){ updateOibtReq(); oibtInitAvis(); oibtRenderAvis(); }
   if(ACTIVE_TAB==='listing'){ updateListingMonteur(); updateListingReq(); }
   if(ACTIVE_TAB==='ft'){ updateFtMonteur(); ftMaj(); }
+  if(ACTIVE_TAB==='eca' && window.ecaOuvre) ecaOuvre();
   window.scrollTo(0,0);
 }
 
@@ -8998,7 +9217,7 @@ function importPDF(file){
 }
 
 /* ================= Init ================= */
-const APP_VERSION='v162-arbre — Fiche de travail : n° d\'offre';
+const APP_VERSION='v163-arbre — Subvention ECA : rapport + dossier PDF';
 /* ---- Thème clair/sombre ---- */
 const THEME_KEY='sevj_theme';
 function applyTheme(t){ const dark=t==='dark'; document.documentElement.setAttribute('data-theme', dark?'dark':'light');

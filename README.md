@@ -1,6 +1,6 @@
 # SEVJ · Relevé chantier
 
-Application mobile (page web, PWA) qui s'ouvre sur une **page d'accueil** (hub en **grille**) proposant **six fonctions** :
+Application mobile (page web, PWA) qui s'ouvre sur une **page d'accueil** (hub en **grille**) proposant **sept fonctions** :
 
 - **📋 Relevé chantier** — relever l'installation sur site et générer une **Fiche informative**
   pour la personne qui établit l'offre.
@@ -10,11 +10,13 @@ Application mobile (page web, PWA) qui s'ouvre sur une **page d'accueil** (hub e
 - **📄 Rapport de mesures** — contrôle d'appareils **SNR 462638 (VDE 0701-0702)**.
 - **✅ Rapport OIBT** — importer le **PDF d'un rapport de contrôle** reçu du contrôleur, désigner et
   **signer les points corrigés**, puis exporter une **annexe « remise en conformité »**.
+- **🛡️ Subvention ECA** — dossier **« Sécurisation électrique »** de l'ECA Vaud : offre, facture, rapport OIBT,
+  photos, protocole → **rapport technique SEVJ + annexes** en un seul PDF.
 - **🔖 Listing tableau** — générer une **étiquette d'armoire électrique** prête à imprimer
   (titre + lignes N° / désignation, logo officiel SEVJ, pied « Fait par … le … »).
 
 Un bouton **🏠 Accueil** en haut de chaque fonction ramène au choix.
-Tout tient dans `index.html` (+ `materiel.js` et les images) — aucune installation, aucun serveur,
+Tout tient dans `index.html` (+ `materiel.js`, `eca.js` et les images) — aucune installation, aucun serveur,
 **aucune dépendance externe** (tout est local, d'où un fonctionnement **hors-ligne complet**, cf. §5).
 
 ---
@@ -242,7 +244,7 @@ l'annexe s'exporte aussi sans avis.
 Le PDF reprend la **mise en page officielle Electrosuisse** : la phrase de certification
 « *Les signataires certifient que les défauts consignés dans le rapport de contrôle selon OIBT, art. 3 + 4,
 ont été supprimés.* » puis un **tableau à 3 colonnes** — **Date de la suppression des défauts** ·
-**Cachet de l'entreprise** (coordonnées SEVJ + n° d'autorisation `I-01303-2`) · **Signature du porteur de
+**Cachet de l'entreprise** (coordonnées SEVJ + n° d'autorisation `I-01303-3`) · **Signature du porteur de
 l'autorisation générale d'installer et n° de l'autorisation**.
 
 ### Exporter
@@ -253,6 +255,40 @@ mesures, remarque, signature), dans l'**ordre de lecture**.
 **Sauvegarde** : le rapport en cours (PDF + signatures compris) est conservé sur l'appareil
 (**IndexedDB**, hors quota localStorage) et restauré à la réouverture. La **sauvegarde .json** est
 autonome (PDF inclus) pour changer de téléphone ou passer le relais.
+
+---
+
+## 4 quinquies. Subvention ECA 🛡️
+
+Rapport technique pour une demande ECA Vaud **« Sécurisation électrique »** (participations financières
+exceptionnelles incendie : suppression du **schéma III** / remplacement des **conducteurs textile ou
+plastique**). Le rapport **documente** les travaux — **aucun montant, aucun avis d'éligibilité** : c'est
+l'ECA qui décide, sur la base des pièces jointes. Demande **après travaux**, au plus tard **6 mois** après
+leur fin, à `participation.financiere@eca-vaud.ch`.
+
+### Documents (PDF) → annexes + remplissage automatique
+Chaque PDF chargé est **joint en annexe**, intact, tamponné « Annexe n — … » (ordre : rapport OIBT,
+protocole, RaSi, offre, facture finale, justificatif de paiement). Les infos lisibles remplissent les
+**champs vides**, **surlignés en orange** jusqu'à ce qu'on les touche :
+- **Offre / Facture finale** : référence `INST-AA-NNNN`, client et adresse (1ʳᵉ ligne « NPA Localité » qui
+  n'est pas SEVJ), n° et date.
+- **Rapport OIBT** : mentions *schéma III / textile / plastique* (cases cochées), n° et date du contrôle.
+- **Protocole d'essai et de mesure** (première vérification, OIBT art. 24) : PDF, **ou** bouton
+  « ⤵ Joindre le protocole saisi dans l'app » qui reprend le protocole de l'onglet 📟.
+- **RaSi** : fourni par l'**organe de contrôle** — n° et date.
+- Un PDF **scanné** (sans texte) est joint mais pas lu → saisie manuelle.
+
+### Contenu du rapport
+Page de garde (objet, n° ECA / police, période, liste des annexes) · 1 Données administratives (objet,
+demandeur, entreprise : autorisation **I-01303-3**, responsable technique **Gabriel Hodel**, offre et
+facture) · 2 Situation avant travaux + photos · 3 Photos après travaux · 4 Première vérification
+(protocole en annexe) et contrôle final par l'organe (RaSi) · 5 Attestation signée · 6 Pièces du dossier.
+Le formulaire de demande ECA et la déclaration de conformité restent à remplir/signer à part.
+
+Dans l'app (pas dans le rapport), le récapitulatif compte les pièces et signale : n° ECA/police manquant,
+facture hors période du programme, délai de 6 mois dépassé, aucune photo après.
+
+Sauvegarde : texte en localStorage, photos et PDF en **IndexedDB** ; **.SEVJ** complet (PDF inclus).
 
 ---
 
@@ -331,7 +367,7 @@ recharge : c'est le moyen sûr de forcer la dernière version.
 3. L'URL publique apparaît après ~1 min : `https://<utilisateur>.github.io/sevj-releve/`.
 
 Déposer **tous** les fichiers du dossier :
-`index.html`, `sw.js`, `manifest.webmanifest`, `materiel.js` (catalogue),
+`index.html`, `sw.js`, `manifest.webmanifest`, `materiel.js` (catalogue), `eca.js` (module ECA),
 `logo.png`, `icon-192.png`, `icon-512.png`, `icon-512-maskable.png`, `apple-touch-icon.png`,
 `regie-logo.png`, `regie-band.png`, `regie-deco.png` (letterhead du bon de régie),
 `regles-5plus5.png` (règles vitales 5+5 sur l'accueil),
