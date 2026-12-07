@@ -45,6 +45,40 @@ const CHECKS = ['sch3','textile','plastique','annexes'];
 /* fichiers lourds (gardés en mémoire + IndexedDB) */
 const F = { photos:{avant:[], apres:[]}, pdfs:{} };   // pdfs[k] = {name, buf:Uint8Array}
 
+/* Signataire : le responsable technique, déverrouillé par SON mot de passe
+   (compte « personne du métier » PERSONNES_METIER, comme l'avis de suppression OIBT). */
+let SIGNATAIRE = null;   // {name, ini} une fois déverrouillé — jamais enregistré
+function respTech(){
+  const L=(typeof PERSONNES_METIER!=='undefined')?PERSONNES_METIER:[];
+  return L.find(p=>p.ini==='GH') || null;
+}
+const nomPropre = n => String(n||'').replace(/\s*\(.*\)\s*$/,'');
+async function signUnlock(){
+  const msg=$('#ecaSigMsg'), pw=$('#ecaSigPw');
+  if(SIGNATAIRE){ signLock(); return; }
+  const p=respTech();
+  if(!p){ if(msg){ msg.className='msg err'; msg.textContent='Compte du responsable technique introuvable.'; } return; }
+  const h=await hashPw(pw?pw.value:'');
+  if(h!==p.hash){ if(msg){ msg.className='msg err'; msg.textContent='Mot de passe incorrect.'; } return; }
+  SIGNATAIRE={name:nomPropre(p.name), ini:p.ini};
+  if(pw) pw.value='';
+  if(msg){ msg.className='msg ok'; msg.textContent='Déverrouillé ✓ — '+SIGNATAIRE.name+' signe ci-dessous.'; }
+  renderSign();
+}
+function signLock(){
+  SIGNATAIRE=null;
+  const s=document.querySelector('.sigpad[data-sig="eca"]'); if(s&&s._sig) s._sig.clear();
+  const msg=$('#ecaSigMsg'); if(msg){ msg.className='msg'; msg.textContent=''; }
+  renderSign();
+}
+function renderSign(){
+  const box=$('#ecaSigBox'), btn=$('#ecaSigBtn');
+  if(box) box.hidden=!SIGNATAIRE;
+  if(btn) btn.textContent = SIGNATAIRE ? '🔒 Verrouiller' : '🔓 Déverrouiller la signature';
+  const p=respTech(); const nom=SIGNATAIRE?SIGNATAIRE.name:(p?nomPropre(p.name):'Gabriel Hodel');
+  ['#ecaSigNom','#ecaSigLbl'].forEach(s=>{ const e=$(s); if(e) e.textContent=nom; });
+}
+
 const q  = id => document.getElementById('eca'+id.charAt(0).toUpperCase()+id.slice(1));
 const val = id => { const e=q(id); return e ? (e.type==='checkbox' ? e.checked : (e.value||'').trim()) : ''; };
 const setv = (id,v)=>{ const e=q(id); if(!e) return; if(e.type==='checkbox') e.checked=!!v; else e.value = v==null?'':v; };
@@ -325,7 +359,7 @@ function reset(){
   F.photos={avant:[],apres:[]}; F.pdfs={};
   document.querySelectorAll('.eca-auto').forEach(e=>e.classList.remove('eca-auto'));
   Object.keys(DOCS).forEach(k=>etatDoc(k,''));
-  const s=document.querySelector('.sigpad[data-sig="eca"]'); if(s&&s._sig) s._sig.clear();
+  signLock();
   try{ localStorage.removeItem(ECA_DRAFT); }catch(e){}
   renderPhotos('avant'); renderPhotos('apres'); renderDocs(); dbSave(); maj();
 }
@@ -486,7 +520,8 @@ async function buildPdf(d){
   titre('5','Attestation');
   para('Les travaux décrits dans le présent rapport ont supprimé le schéma de mise au neutre III et/ou remplacé les conducteurs à isolation textile ou plastique de l\'installation désignée au § 1.1. L\'installation a été assainie et mise en conformité selon les règles de la technique (NIBT) ; elle a fait l\'objet d\'une première vérification par SEVJ, puis d\'un contrôle final par un organe de contrôle, attesté par le rapport de sécurité.');
   if(y>BOTTOM-42){ doc.addPage(); y=32; }
-  { const cw=(CW-10)/2, sh=24, sig=sigData('eca');
+  { const cw=(CW-10)/2, sh=24, sig=SIGNATAIRE ? sigData('eca') : null;
+    const rt=respTech(), signNom=SIGNATAIRE ? SIGNATAIRE.name : (d.resp || (rt?nomPropre(rt.name):''));
     const bloc=(x,lbl,nom,img,date)=>{
       doc.setFont('helvetica','bold'); doc.setFontSize(9); doc.setTextColor(...C.navy); doc.text(S(lbl), x, y);
       doc.setFont('helvetica','normal'); doc.setFontSize(8.5); doc.setTextColor(...C.mut);
@@ -495,7 +530,7 @@ async function buildPdf(d){
       doc.setDrawColor(...C.ink); doc.setLineWidth(0.2); doc.line(x, y+7+sh, x+cw, y+7+sh);
       doc.text(S(date), x, y+11.5+sh);
     };
-    bloc(M, 'Pour SEVJ', d.par, sig, 'L\'Orient, le '+dCH(d.date));
+    bloc(M, 'Pour SEVJ - responsable technique', signNom, sig, sig ? 'L\'Orient, le '+dCH(d.date) : 'Lieu et date :');
     bloc(M+cw+10, 'Le requérant', d.reqNom, null, 'Lieu et date :');
     y+=sh+18;
   }
@@ -595,7 +630,7 @@ window.ecaBlob = async function(){
   const b=window._ecaBytes||await buildPdf(d);
   return { blob:new Blob([b],{type:'application/pdf'}), name:fileName(d), ref:d.ref||'' };
 };
-window.ecaMajUser = ()=>maj();
+window.ecaMajUser = ()=>{ if(!currentUser) signLock(); maj(); };
 window.ecaOuvre = ()=>{ const a=q('autor'); if(a && !a.value) a.value=SEVJ_AUTORISATION; const r=q('resp'); if(r && !r.value) r.value=SEVJ_RESP_TECH; maj(); };
 
 /* ======================================================================
@@ -627,6 +662,10 @@ function init(){
   $('#ecaBackupImportBtn').onclick=()=>$('#ecaBackupImport').click();
   $('#ecaBackupImport').addEventListener('change',e=>{ const f=e.target.files[0]; if(f) importBackup(f); e.target.value=''; });
   /* pad de signature + bouton Effacer : câblés par l'init générale (toutes les .sigpad) */
+  $('#ecaSigBtn').onclick=signUnlock;
+  $('#ecaSigPw').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); signUnlock(); } });
+  $('#ecaSigEye').onclick=()=>{ const i=$('#ecaSigPw'); if(i) i.type=i.type==='password'?'text':'password'; };
+  renderSign();
   maj();
 }
 document.addEventListener('DOMContentLoaded', init);

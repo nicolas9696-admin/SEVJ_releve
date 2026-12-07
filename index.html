@@ -1830,11 +1830,24 @@ body:not(.sch3) .sch3-only{display:none}
     <section class="card">
       <h2><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c3 0 3-10 6-10s3 10 6 10 3-4 6-4"/></svg></span> Signature &amp; export</h2>
       <div class="body">
-        <div class="sig-box">
-          <div class="sig-lbl">Pour SEVJ <span id="ecaParName" class="pill">—</span></div>
-          <canvas class="sigpad" data-sig="eca" width="600" height="180"></canvas>
-          <button type="button" class="sig-clear" data-clear="eca">Effacer</button>
+        <p class="hint">Le rapport est signé par le <b>responsable technique</b> (registre ESTI) : <b id="ecaSigNom">Gabriel Hodel</b>. Il entre son mot de passe pour déverrouiller, puis signe. Sans signature, le rapport s'exporte avec une ligne vierge à signer à la main.</p>
+        <label class="fld" for="ecaSigPw">Mot de passe du responsable technique</label>
+        <div class="pw-wrap">
+          <input id="ecaSigPw" type="password" autocomplete="off">
+          <button type="button" id="ecaSigEye" class="pw-eye" aria-label="Afficher / masquer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
         </div>
+        <button type="button" class="add" id="ecaSigBtn" style="border-style:solid; margin:10px 0 0">🔓 Déverrouiller la signature</button>
+        <div class="msg" id="ecaSigMsg"></div>
+        <div id="ecaSigBox" hidden style="margin-top:10px">
+          <div class="sig-box">
+            <div class="sig-lbl">Pour SEVJ — <span id="ecaSigLbl">Gabriel Hodel</span>, responsable technique</div>
+            <canvas class="sigpad" data-sig="eca" width="600" height="180"></canvas>
+            <button type="button" class="sig-clear" data-clear="eca">Effacer</button>
+          </div>
+        </div>
+        <p class="hint" style="margin:8px 0 0">Dossier préparé par <span id="ecaParName" class="pill">—</span></p>
         <div class="chk" style="margin-top:10px"><input id="ecaAnnexes" type="checkbox" checked><label for="ecaAnnexes">Joindre les PDF chargés en annexe (dossier complet en un fichier)</label></div>
         <p class="hint" style="margin:4px 0 0">La signature n'est pas enregistrée. Le formulaire de demande ECA et la déclaration de conformité restent à signer à part.</p>
       </div>
@@ -9217,7 +9230,7 @@ function importPDF(file){
 }
 
 /* ================= Init ================= */
-const APP_VERSION='v163-arbre — Subvention ECA : rapport + dossier PDF';
+const APP_VERSION='v164-arbre — Subvention ECA : signature du responsable technique';
 /* ---- Thème clair/sombre ---- */
 const THEME_KEY='sevj_theme';
 function applyTheme(t){ const dark=t==='dark'; document.documentElement.setAttribute('data-theme', dark?'dark':'light');

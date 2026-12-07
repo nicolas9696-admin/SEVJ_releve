@@ -283,6 +283,12 @@ Page de garde (objet, n° ECA / police, période, liste des annexes) · 1 Donné
 demandeur, entreprise : autorisation **I-01303-3**, responsable technique **Gabriel Hodel**, offre et
 facture) · 2 Situation avant travaux + photos · 3 Photos après travaux · 4 Première vérification
 (protocole en annexe) et contrôle final par l'organe (RaSi) · 5 Attestation signée · 6 Pièces du dossier.
+
+**Signature** : l'attestation est signée par le **responsable technique** (Gabriel Hodel), pas par le
+technicien qui prépare le dossier. Il entre **son** mot de passe (compte `PERSONNES_METIER`, le même que
+pour l'avis de suppression de défaut OIBT) pour déverrouiller le pad, puis signe. Sans déverrouillage,
+le rapport sort avec une ligne vierge à signer à la main. Le verrou se referme à la déconnexion et à la
+réinitialisation ; la signature n'est jamais enregistrée.
 Le formulaire de demande ECA et la déclaration de conformité restent à remplir/signer à part.
 
 Dans l'app (pas dans le rapport), le récapitulatif compte les pièces et signale : n° ECA/police manquant,
