@@ -201,6 +201,7 @@ function renderDocs(){
     box.classList.toggle('on', !!p);
     box.querySelector('.eca-doc-name').textContent = p ? p.name : 'aucun fichier';
     box.querySelector('.eca-doc-rm').hidden = !p;
+    const bt=box.querySelector('.eca-doc-btn'); if(bt){ const ic=bt.querySelector('.uico'); bt.textContent = p ? 'Remplacer' : 'Charger'; if(ic) bt.prepend(ic); }
   });
 }
 async function chargerDoc(k, file){
@@ -247,6 +248,123 @@ async function ajouterPhotos(cle, files){
   renderPhotos(cle); dbSave(); maj();
 }
 
+
+/* ======================================================================
+   DÉPÔT GROUPÉ : plusieurs PDF d'un coup, reconnus et rangés automatiquement
+   ====================================================================== */
+const DOC_NOMS = {offre:'Offre', facture:'Facture finale', paiement:'Preuve de paiement', protocole:'Protocole d\'essai', oibt:'Rapport OIBT (externe)', rasi:'RaSi (externe)'};
+function typeParNom(n){
+  n=String(n||'').toLowerCase();
+  if(/rasi|s[ée]curit/.test(n)) return 'rasi';
+  if(/protocol|proc[eè]s.?verbal|\bpv[\s_\-]/.test(n)) return 'protocole';
+  if(/paiement|virement|quittance|re[çc]u|payment|d[ée]bit|e-?banking/.test(n)) return 'paiement';
+  if(/factur|rechnung/.test(n)) return 'facture';
+  if(/offre|devis|offerte/.test(n)) return 'offre';
+  if(/oibt|niv|contr[ôo]le/.test(n)) return 'oibt';
+  return '';
+}
+function typeParTexte(t){
+  const R=[
+    ['rasi', /rapport de s[ée]curit[ée]|\bRaSi\b|Sicherheitsnachweis/i],
+    ['protocole', /protocole d.essai|proc[èe]s[\s\-]verbal|premi[èe]re v[ée]rification/i],
+    ['paiement', /avis de d[ée]bit|ordre de paiement|confirmation de paiement|justificatif de paiement|quittance|e-?banking/i],
+    ['facture', /\bfacture\b/i],
+    ['offre', /\boffre\b|\bdevis\b/i],
+    ['oibt', /rapport de contr[ôo]le|\bOIBT\b|contr[ôo]le p[ée]riodique/i]
+  ];
+  for(const [k,re] of R) if(re.test(t)) return k;
+  return '';
+}
+async function reconnaitre(file, buf){
+  let L=[]; try{ L=await pdfLignes(buf); }catch(e){}
+  const tete=L.slice(0,25).join(' ');
+  return typeParTexte(tete) || typeParNom(file.name) || typeParTexte(L.join(' '));
+}
+function bulkMsg(){ return $('#ecaBulkMsg'); }
+function bulkLigne(html, cls){ const b=bulkMsg(); if(!b) return null; const d=el('div','eca-bl '+(cls||'')); d.innerHTML=html; b.appendChild(d); return d; }
+async function placer(k, file, buf){
+  F.pdfs[k]={name:file.name, buf}; renderDocs(); etatDoc(k,'Lecture…'); dbSave();
+  await analyser(k);
+}
+function demanderType(file, buf, note){
+  const d=bulkLigne(`<span class="eca-bl-q">${note?esc(note)+' ':''}<b>${esc(file.name)}</b> : c'est quoi&nbsp;?</span><span class="eca-bl-ch"></span>`, 'ask');
+  if(!d) return;
+  const ch=d.querySelector('.eca-bl-ch');
+  Object.keys(DOC_NOMS).forEach(k=>{
+    const b=el('button','eca-bl-b'); b.type='button'; b.textContent=DOC_NOMS[k]+(F.pdfs[k]?' ↺':'');
+    b.onclick=async()=>{ d.className='eca-bl ok'; d.innerHTML='✓ <b>'+esc(file.name)+'</b> → '+esc(DOC_NOMS[k]); await placer(k,file,buf); };
+    ch.appendChild(b);
+  });
+  const x=el('button','eca-bl-b ign'); x.type='button'; x.textContent='Ignorer'; x.onclick=()=>d.remove(); ch.appendChild(x);
+}
+async function chargerPlusieurs(files){
+  files=[...files].filter(f=>/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name));
+  if(!files.length){ alert('Choisis un ou plusieurs fichiers PDF.'); return; }
+  const b=bulkMsg(); if(b) b.innerHTML='';
+  const pris=new Set();
+  for(const f of files){
+    const ligne=bulkLigne('⏳ <b>'+esc(f.name)+'</b> : lecture…');
+    const buf=new Uint8Array(await f.arrayBuffer());
+    const k=await reconnaitre(f, buf);
+    if(ligne) ligne.remove();
+    if(!k){ demanderType(f, buf, 'Pas reconnu.'); continue; }
+    if(pris.has(k)){ demanderType(f, buf, 'Deux documents ressemblent à : '+DOC_NOMS[k]+'.'); continue; }
+    pris.add(k);
+    bulkLigne('✓ <b>'+esc(f.name)+'</b> → '+esc(DOC_NOMS[k]), 'ok');
+    await placer(k, f, buf);
+  }
+  maj(); save();
+}
+
+/* ======================================================================
+   TABLEAU DE BORD : progression + ce qui manque (un appui → le bon champ)
+   ====================================================================== */
+function aFaire(d){
+  const doc=k=>({ok:!!F.pdfs[k], t:DOC_NOMS[k], go:'[data-eca-doc="'+k+'"]'});
+  return [
+    doc('offre'), doc('facture'), doc('paiement'), doc('protocole'),
+    {ok:F.photos.avant.length>0, t:'Photos avant', go:'[data-eca-cambtn="avant"]'},
+    {ok:F.photos.apres.length>0, t:'Photos après', go:'[data-eca-cambtn="apres"]'},
+    {ok:!!d.objAdr, t:'Adresse de l\'objet', go:'#ecaObjAdr'},
+    {ok:!!(d.noEca||d.police), t:'N° ECA / police', go:'#ecaPolice'},
+    {ok:!!(d.sch3||d.textile||d.plastique), t:'Constat avant travaux', go:'.eca-constat'},
+    {ok:!!d.fin, t:'Fin des travaux', go:'#ecaFin'},
+    {ok:!!d.reqNom, t:'Demandeur', go:'#ecaReqNom'}
+  ];
+}
+function allerA(sel){
+  const t=document.querySelector('#tabEca '+sel) || document.querySelector(sel); if(!t) return;
+  const card=t.closest('section.card'); if(card) card.classList.remove('collapsed');
+  const det=t.closest('details'); if(det) det.open=true;
+  setTimeout(()=>{
+    const off=(typeof chapOffset==='function'?chapOffset():70)+16;
+    window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-off, behavior:'smooth'});
+    const cible=t.closest('.eca-doc,.eca-constat,.eca-ph-btns')||t;
+    cible.classList.remove('eca-flash'); void cible.offsetWidth; cible.classList.add('eca-flash');
+    if(/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)) setTimeout(()=>t.focus({preventScroll:true}),350);
+  },60);
+}
+function renderProg(d){
+  const box=$('#ecaProg'); if(!box) return;
+  const L=aFaire(d), n=L.filter(x=>x.ok).length, pc=Math.round(n/L.length*100), manque=L.filter(x=>!x.ok);
+  const lim=d.fin ? 'Envoi à l\'ECA au plus tard le <b>'+dCH(addMonths(d.fin,6))+'</b>' : 'Saisis la fin des travaux pour connaître le délai d\'envoi';
+  box.innerHTML=
+    `<div class="eca-prog-h"><span class="eca-prog-n"><b>${pc}%</b> du dossier prêt</span><span class="eca-prog-c">${n} / ${L.length}</span></div>`
+    +`<div class="eca-prog-bar"><i style="width:${pc}%"></i></div>`
+    +`<div class="eca-prog-lim">${lim}</div>`
+    +(manque.length
+      ? `<div class="eca-prog-t">Il manque — touche pour y aller :</div><div class="eca-todo">`+manque.map(x=>`<button type="button" data-go='${x.go}'>${esc(x.t)}</button>`).join('')+'</div>'
+      : `<div class="eca-prog-ok">✓ Tout est prêt : génère le rapport, imprime-le et signe-le.</div>`);
+  box.classList.toggle('done', !manque.length);
+  box.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>allerA(b.dataset.go));
+}
+/* ouvre les « Plus de détails » qui contiennent déjà une valeur */
+function ouvrirDetailsRemplis(){
+  document.querySelectorAll('#tabEca details.eca-more').forEach(det=>{
+    if(det.open) return;
+    if([...det.querySelectorAll('input,select,textarea')].some(e=>e.value && e.value.trim() && !(e.id==='ecaAutor'||e.id==='ecaResp'))) det.open=true;
+  });
+}
 /* ======================================================================
    COLLECTE + CONTRÔLE DU DOSSIER (complétude — pas d'avis d'éligibilité)
    ====================================================================== */
@@ -261,7 +379,6 @@ function piecesDossier(d){
   const ref=(no,dt)=>[no&&('n° '+no), dt&&('du '+dCH(dt))].filter(Boolean).join(' ');
   const pdf=(k, t, sinon)=>({t, k, s:F.pdfs[k]?'ok':'na', par:F.pdfs[k]?'Annexe':sinon});
   return [
-    {t:'Formulaire de demande ECA daté, complété et signé', s:'na', par:'Requérant'},
     {t:'Déclaration de conformité de l\'entreprise', s:'na', par:'SEVJ + requérant'},
     {t:'Plans et photos avant travaux', s: F.photos.avant.length?'ok':'na', par:'Ce rapport, § 2'},
     pdf('oibt', 'Dernier rapport de contrôle OIBT'+(d.oibtNo||d.oibtDate?' ('+ref(d.oibtNo,d.oibtDate)+')':''), 'Propriétaire'),
@@ -269,7 +386,7 @@ function piecesDossier(d){
     pdf('rasi', 'Rapport de sécurité final'+(d.rasiNo||d.rasiDate?' ('+ref(d.rasiNo,d.rasiDate)+')':''), 'Organe de contrôle'),
     pdf('offre', 'Offre'+(d.offNo||d.offDate?' ('+ref(d.offNo,d.offDate)+')':''), 'SEVJ'),
     pdf('facture', 'Facture finale détaillée'+(d.facNo||d.facDate?' ('+ref(d.facNo,d.facDate)+')':''), 'SEVJ'),
-    pdf('paiement', 'Justificatif de paiement', 'Requérant'),
+    pdf('paiement', 'Justificatif de paiement', 'SEVJ'),
     {t:'Rapport technique SEVJ (le présent document)', s:'ok', par:'SEVJ'}
   ];
 }
@@ -302,6 +419,7 @@ function maj(){
   const card=document.querySelector('.card[data-reqeca="objet"]'); if(card) card.classList.toggle('ok', !!(d.objAdr && (d.noEca||d.police)));
   const b=$('#ecaGenBtn'); if(b) b.disabled=!(currentUser && (d.objAdr||d.reqNom));
   const pn=$('#ecaParName'); if(pn) pn.textContent=currentUser?currentUser.name:'— non connecté —';
+  renderProg(d); ouvrirDetailsRemplis();
 }
 
 /* ======================================================================
@@ -648,7 +766,16 @@ function init(){
     const inp=document.querySelector(`[data-eca-photo="${cle}"]`);
     document.querySelector(`[data-eca-photobtn="${cle}"]`).onclick=()=>inp.click();
     inp.addEventListener('change',e=>{ ajouterPhotos(cle, [...e.target.files]); e.target.value=''; });
+    const cam=document.querySelector(`[data-eca-cam="${cle}"]`), cb=document.querySelector(`[data-eca-cambtn="${cle}"]`);
+    if(cam && cb){ cb.onclick=()=>cam.click(); cam.addEventListener('change',e=>{ ajouterPhotos(cle, [...e.target.files]); e.target.value=''; }); }
   });
+  const bk=$('#ecaBulk'), bb=$('#ecaBulkBtn'), dz=$('#ecaDrop');
+  if(bk && bb){ bb.onclick=()=>bk.click(); bk.addEventListener('change',e=>{ const fs=[...e.target.files]; e.target.value=''; chargerPlusieurs(fs); }); }
+  if(dz){
+    ['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,e=>{ e.preventDefault(); dz.classList.add('over'); }));
+    ['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,()=>dz.classList.remove('over')));
+    dz.addEventListener('drop',e=>{ e.preventDefault(); if(e.dataTransfer && e.dataTransfer.files.length) chargerPlusieurs(e.dataTransfer.files); });
+  }
   $('#ecaGenBtn').onclick=generer;
   $('#ecaResetBtn').onclick=reset;
   $('#ecaBackupExport').onclick=exportBackup;

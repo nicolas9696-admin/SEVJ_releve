@@ -1301,6 +1301,82 @@ header{background:linear-gradient(120deg,#13263D 0%,#1F3B5B 45%,#2A4D74 60%,#132
 
 :root[data-theme="dark"] .tile .arrow{background:rgba(255,255,255,.08); color:#C9D6E6}
 :root[data-theme="dark"] .home-vital .hv-t{color:#fff}
+
+/* ---------- ECA : clair, facile, rapide ---------- */
+.eca-steps{list-style:none; display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:0 0 12px; padding:0}
+.eca-steps li{display:flex; align-items:center; gap:6px; padding:8px 7px; font-size:12px!important; border-radius:11px; background:var(--surface-2); border:1px solid var(--border); font-size:12.5px; font-weight:600; color:var(--text-2); line-height:1.2}
+.eca-steps b{flex:0 0 auto; width:22px; height:22px; border-radius:50%; display:grid; place-items:center; font-size:12px; color:#fff;
+  background:linear-gradient(145deg,#4A7BB0,#1F3B5B); box-shadow:inset 0 1px 1px rgba(255,255,255,.35), 0 3px 6px -2px rgba(31,59,91,.6)}
+.eca-prog{border-radius:16px; padding:14px; color:#fff; margin-bottom:10px;
+  background:radial-gradient(120% 140% at 90% 0%, #3C6A9C 0%, #1F3B5B 55%, #13263D 100%);
+  box-shadow:0 14px 28px -16px rgba(19,38,61,.7), inset 0 1px 0 rgba(255,255,255,.12)}
+.eca-prog.done{background:radial-gradient(120% 140% at 90% 0%, #3FA77A 0%, #1E7A51 55%, #145238 100%)}
+.eca-prog-h{display:flex; justify-content:space-between; align-items:baseline; gap:8px}
+.eca-prog-n{font-size:14px; opacity:.92} .eca-prog-n b{font-size:26px; letter-spacing:-.02em; margin-right:4px}
+.eca-prog-c{font-size:13px; font-weight:700; padding:3px 9px; border-radius:999px; background:rgba(255,255,255,.14)}
+.eca-prog-bar{height:9px; border-radius:99px; background:rgba(255,255,255,.16); margin:8px 0 8px; overflow:hidden; box-shadow:inset 0 1px 2px rgba(0,0,0,.3)}
+.eca-prog-bar i{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#F3C892,#E0A25C); box-shadow:0 0 10px rgba(243,200,146,.6); transition:width .5s var(--ease)}
+.eca-prog.done .eca-prog-bar i{background:linear-gradient(90deg,#B8F0D2,#fff)}
+.eca-prog-lim{font-size:12.5px; opacity:.85}
+.eca-prog-t{font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; opacity:.7; margin:12px 0 7px}
+.eca-todo{display:flex; flex-wrap:wrap; gap:6px}
+.eca-todo button{border:1px solid rgba(255,255,255,.28); background:rgba(255,255,255,.1); color:#fff; font:inherit; font-size:13px; font-weight:600;
+  padding:7px 11px; border-radius:999px; cursor:pointer; display:inline-flex; align-items:center; gap:6px}
+.eca-todo button::before{content:''; width:7px; height:7px; border-radius:50%; background:#F3A08F}
+.eca-todo button:active{transform:scale(.96); background:rgba(255,255,255,.2)}
+.eca-prog-ok{margin-top:10px; font-weight:700; font-size:14.5px}
+details.eca-info,details.eca-more{border:1px solid var(--border); border-radius:12px; background:var(--surface-2); margin:10px 0 0}
+details.eca-info>summary,details.eca-more>summary{cursor:pointer; list-style:none; padding:11px 12px; font-size:13.5px; font-weight:650; color:var(--text-2); display:flex; align-items:center; gap:8px}
+details.eca-info>summary::-webkit-details-marker,details.eca-more>summary::-webkit-details-marker{display:none}
+details.eca-info>summary::before,details.eca-more>summary::before{content:''; width:7px; height:7px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(-45deg); transition:transform .2s; margin:0 3px 0 1px}
+details[open].eca-info>summary::before,details[open].eca-more>summary::before{transform:rotate(45deg)}
+details.eca-more>summary small{font-weight:500; color:var(--text-3); font-size:12px}
+details.eca-info>:not(summary),details.eca-more>:not(summary){margin-left:12px; margin-right:12px}
+details.eca-info[open],details.eca-more[open]{padding-bottom:12px}
+details.eca-more .grid+.grid{margin-top:10px}
+.eca-drop{border:2px dashed var(--sevj-300,#9DB6D2); border-radius:16px; padding:6px; background:linear-gradient(180deg,var(--surface),var(--surface-2)); transition:border-color .2s, background .2s}
+.eca-drop.over{border-color:var(--accent); background:#FFF6EA}
+.eca-drop-btn{width:100%; display:flex; align-items:center; gap:12px; text-align:left; border:none; cursor:pointer; padding:12px; border-radius:12px; font:inherit;
+  color:#fff; background:linear-gradient(180deg,#3C6A9C,#1F3B5B); box-shadow:0 4px 0 #13263D, 0 12px 20px -10px rgba(19,38,61,.6), inset 0 1px 0 rgba(255,255,255,.22); transform:translateY(-2px)}
+.eca-drop-btn:active{transform:translateY(2px); box-shadow:0 0 0 #13263D, inset 0 1px 0 rgba(255,255,255,.2)}
+.eca-drop-btn b{display:block; font-size:15.5px}
+.eca-drop-btn small{display:block; font-size:12.5px; opacity:.8; margin-top:2px; line-height:1.35}
+.eca-drop-ic{flex:0 0 auto; width:42px; height:42px; border-radius:12px; display:grid; place-items:center; background:rgba(255,255,255,.14)}
+.eca-drop-ic svg{width:24px; height:24px; fill:none; stroke:#fff; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+.eca-bulk-msg:empty{display:none}
+.eca-bulk-msg{display:grid; gap:6px; padding:8px 4px 4px}
+.eca-bl{font-size:13px; padding:8px 10px; border-radius:10px; background:var(--surface-2); border:1px solid var(--border); overflow-wrap:anywhere}
+.eca-bl.ok{background:var(--ok-bg); color:var(--ok-fg); border-color:transparent}
+.eca-bl.ask{background:#FFF6EA; border-color:#F0D2A8; color:#6B4A1E}
+:root[data-theme="dark"] .eca-bl.ask{background:#3A2E1F; border-color:#5A4428; color:#F3D9B5}
+.eca-bl-ch{display:flex; flex-wrap:wrap; gap:6px; margin-top:7px}
+.eca-bl-b{border:1px solid var(--border-strong); background:var(--surface); color:var(--text); font:inherit; font-size:12.5px; font-weight:600; padding:6px 10px; border-radius:999px; cursor:pointer}
+.eca-bl-b.ign{color:var(--text-3)}
+/* documents : tuiles d'état nettes */
+.eca-docs{grid-template-columns:1fr}
+@media(min-width:620px){ .eca-docs{grid-template-columns:1fr 1fr} }
+.eca-doc{position:relative; border-left-width:1px!important; padding:11px 12px 11px 46px!important}
+.eca-doc::before{content:''; position:absolute; left:11px; top:11px; width:24px; height:24px; border-radius:50%; border:2px dashed var(--border-strong); box-sizing:border-box}
+.eca-doc.on{border-color:color-mix(in srgb,var(--ok-fg) 35%,var(--border))!important; background:color-mix(in srgb,var(--ok-bg) 55%,var(--surface))!important}
+.eca-doc.on::before{border:none; background:linear-gradient(145deg,#4FBF8B,#1E7A51); box-shadow:0 3px 8px -2px rgba(30,122,81,.6)}
+.eca-doc.on::after{content:''; position:absolute; left:19px; top:16px; width:6px; height:11px; border:solid #fff; border-width:0 2.5px 2.5px 0; transform:rotate(45deg)}
+.eca-doc.on .eca-doc-btn{opacity:.75}
+.eca-flash{animation:ecaFlash 1.6s var(--ease)}
+@keyframes ecaFlash{0%,100%{box-shadow:0 0 0 0 rgba(224,162,92,0)}20%,60%{box-shadow:0 0 0 4px rgba(224,162,92,.55)}}
+/* constats : gros interrupteurs */
+.eca-constat{display:grid; gap:7px; margin-bottom:4px}
+.eca-constat .chk{margin:0; padding:12px 12px; border:1px solid var(--border); border-radius:12px; background:var(--surface); transition:background .15s, border-color .15s}
+.eca-constat .chk:has(input:checked){border-color:var(--sevj-500); background:color-mix(in srgb,var(--sevj-500) 10%,var(--surface))}
+.eca-constat .chk label{font-weight:600}
+/* photos : appareil + galerie */
+.eca-ext{margin:10px 2px 0; padding-top:12px; border-top:1px dashed var(--border-strong); font-size:13px; font-weight:700; color:var(--text-2)}
+.eca-ext small{display:block; font-weight:500; color:var(--text-3); font-size:12px; margin-top:2px}
+@media(min-width:620px){ .eca-ext{grid-column:1/-1} }
+.eca-signote{padding:12px; border-radius:12px; border:1px dashed var(--border-strong); background:var(--surface-2); font-size:13.5px; line-height:1.45; color:var(--text-2)}
+.eca-signote b{color:var(--text)}
+.eca-ph-btns{display:grid; grid-template-columns:1.4fr 1fr; gap:8px}
+.eca-ph-btns .add{margin:0; border-style:solid}
+.eca-ph-btns .eca-cam{background:linear-gradient(180deg,#3C6A9C,#1F3B5B)!important; color:#fff!important; border-color:#1F3B5B!important}
 /* entrée en cascade des tuiles */
 #homeScreen .tile{animation:h3In .55s var(--ease) both}
 #homeScreen .home-tiles .tile:nth-child(2){animation-delay:.05s} #homeScreen .home-tiles .tile:nth-child(3){animation-delay:.1s}
@@ -2212,10 +2288,18 @@ header{background:linear-gradient(120deg,#13263D 0%,#1F3B5B 45%,#2A4D74 60%,#132
   <div id="tabEca" hidden>
 
     <section class="card">
-      <h2><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l7 3v6c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10v-6z"/><path d="M12.8 7l-3 5.2h3.2L11 17"/></svg></span> Programme ECA « Sécurisation électrique »</h2>
+      <h2><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l7 3v6c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10v-6z"/><path d="M12.8 7l-3 5.2h3.2L11 17"/></svg></span> Dossier ECA</h2>
       <div class="body">
+        <ol class="eca-steps">
+          <li><b>1</b><span>Charger les PDF</span></li>
+          <li><b>2</b><span>Photos avant / après</span></li>
+          <li><b>3</b><span>Vérifier &amp; imprimer</span></li>
+        </ol>
+        <div id="ecaProg" class="eca-prog"></div>
+        <details class="eca-info"><summary>Comment ça marche ?</summary>
         <p class="hint" style="margin-bottom:6px">Rapport technique pour une demande ECA <b>« Sécurisation électrique »</b> (suppression du <b>schéma III</b> / remplacement des <b>conducteurs textile ou plastique</b>). Le rapport <b>documente</b> les travaux : c'est l'<b>ECA</b> qui décide de l'éligibilité et du montant, sur la base des pièces jointes. Demande <b>après les travaux</b>, au plus tard <b>6 mois</b> après leur fin.</p>
         <p class="hint" style="margin:0">Charge les PDF, prends les photos, vérifie les champs <span class="eca-auto-legend">surlignés</span> (remplis automatiquement) → un seul PDF : <b>rapport SEVJ + annexes</b>.</p>
+        </details>
         <div style="display:flex; gap:8px; margin-top:12px">
           <button class="add" id="ecaBackupExport" type="button" style="border-style:solid; margin:0; flex:1">💾 Sauvegarder (.SEVJ)</button>
           <input id="ecaBackupImport" type="file" accept=".sevj,application/json,.json" style="display:none">
@@ -2227,14 +2311,20 @@ header{background:linear-gradient(120deg,#13263D 0%,#1F3B5B 45%,#2A4D74 60%,#132
     <section class="card req" data-reqeca="docs">
       <h2><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg></span> Documents (PDF)</h2>
       <div class="body">
-        <p class="hint">Chaque PDF chargé est joint en <b>annexe</b> du rapport (tamponné « Annexe n »). Les infos lisibles remplissent les <b>champs vides</b>.</p>
+        <div class="eca-drop" id="ecaDrop">
+          <input type="file" id="ecaBulk" accept="application/pdf,.pdf" multiple hidden>
+          <button type="button" class="eca-drop-btn" id="ecaBulkBtn"><span class="eca-drop-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span><span><b>Charger tous les PDF d'un coup</b><small>Offre, facture, preuve de paiement, protocole (et OIBT / RaSi si tu les as) : l'app reconnaît chaque document et le range à sa place.</small></span></button>
+          <div id="ecaBulkMsg" class="eca-bulk-msg"></div>
+        </div>
+        <p class="hint" style="margin:10px 0 8px">Ou un par un ci-dessous. Chaque PDF est joint en <b>annexe</b> et ses infos remplissent les <b>champs vides</b>.</p>
         <div class="eca-docs">
           <div class="eca-doc" data-eca-doc="offre"><div class="eca-doc-h"><b>Offre</b><span class="eca-doc-name"></span></div><input type="file" accept="application/pdf,.pdf" hidden><div class="eca-doc-a"><button type="button" class="add eca-doc-btn">📄 Charger</button><button type="button" class="eca-doc-rm" hidden>Retirer</button></div><div class="grid eca-doc-f"><div><label class="fld" for="ecaOffNo">N°</label><input id="ecaOffNo" type="text" autocomplete="off"></div><div><label class="fld" for="ecaOffDate">Date</label><input id="ecaOffDate" type="date"></div></div><div class="eca-doc-msg"></div></div>
           <div class="eca-doc" data-eca-doc="facture"><div class="eca-doc-h"><b>Facture finale</b><span class="eca-doc-name"></span></div><input type="file" accept="application/pdf,.pdf" hidden><div class="eca-doc-a"><button type="button" class="add eca-doc-btn">📄 Charger</button><button type="button" class="eca-doc-rm" hidden>Retirer</button></div><div class="grid eca-doc-f"><div><label class="fld" for="ecaFacNo">N°</label><input id="ecaFacNo" type="text" autocomplete="off"></div><div><label class="fld" for="ecaFacDate">Date</label><input id="ecaFacDate" type="date"></div></div><div class="eca-doc-msg"></div></div>
-          <div class="eca-doc" data-eca-doc="oibt"><div class="eca-doc-h"><b>Dernier rapport OIBT</b><span class="eca-doc-name"></span></div><input type="file" accept="application/pdf,.pdf" hidden><div class="eca-doc-a"><button type="button" class="add eca-doc-btn">📄 Charger</button><button type="button" class="eca-doc-rm" hidden>Retirer</button></div><div class="eca-doc-msg"></div></div>
-          <div class="eca-doc" data-eca-doc="protocole"><div class="eca-doc-h"><b>Protocole d'essai et de mesure</b><span class="eca-doc-name"></span></div><input type="file" accept="application/pdf,.pdf" hidden><div class="eca-doc-a"><button type="button" class="add eca-doc-btn">📄 Charger</button><button type="button" class="eca-doc-rm" hidden>Retirer</button></div><button type="button" class="add" id="ecaProtoApp" style="border-style:solid; margin:6px 0 0; padding:8px; font-size:13px">⤵ Joindre le protocole saisi dans l'app (📟)</button><div class="eca-doc-msg"></div></div>
-          <div class="eca-doc" data-eca-doc="rasi"><div class="eca-doc-h"><b>RaSi de l'organe de contrôle</b><span class="eca-doc-name"></span></div><input type="file" accept="application/pdf,.pdf" hidden><div class="eca-doc-a"><button type="button" class="add eca-doc-btn">📄 Charger</button><button type="button" class="eca-doc-rm" hidden>Retirer</button></div><div class="eca-doc-msg"></div></div>
           <div class="eca-doc" data-eca-doc="paiement"><div class="eca-doc-h"><b>Justificatif de paiement</b><span class="eca-doc-name"></span></div><input type="file" accept="application/pdf,.pdf" hidden><div class="eca-doc-a"><button type="button" class="add eca-doc-btn">📄 Charger</button><button type="button" class="eca-doc-rm" hidden>Retirer</button></div><div class="eca-doc-msg"></div></div>
+          <div class="eca-doc" data-eca-doc="protocole"><div class="eca-doc-h"><b>Protocole d'essai et de mesure</b><span class="eca-doc-name"></span></div><input type="file" accept="application/pdf,.pdf" hidden><div class="eca-doc-a"><button type="button" class="add eca-doc-btn">📄 Charger</button><button type="button" class="eca-doc-rm" hidden>Retirer</button></div><button type="button" class="add" id="ecaProtoApp" style="border-style:solid; margin:6px 0 0; padding:8px; font-size:13px">⤵ Joindre le protocole saisi dans l'app (📟)</button><div class="eca-doc-msg"></div></div>
+          <div class="eca-ext">Documents externes <small>pas fournis par SEVJ — à joindre seulement si tu les as</small></div>
+          <div class="eca-doc" data-eca-doc="oibt"><div class="eca-doc-h"><b>Dernier rapport OIBT</b><span class="eca-doc-name"></span></div><input type="file" accept="application/pdf,.pdf" hidden><div class="eca-doc-a"><button type="button" class="add eca-doc-btn">📄 Charger</button><button type="button" class="eca-doc-rm" hidden>Retirer</button></div><div class="eca-doc-msg"></div></div>
+          <div class="eca-doc" data-eca-doc="rasi"><div class="eca-doc-h"><b>RaSi de l'organe de contrôle</b><span class="eca-doc-name"></span></div><input type="file" accept="application/pdf,.pdf" hidden><div class="eca-doc-a"><button type="button" class="add eca-doc-btn">📄 Charger</button><button type="button" class="eca-doc-rm" hidden>Retirer</button></div><div class="eca-doc-msg"></div></div>
         </div>
       </div>
     </section>
@@ -2258,11 +2348,12 @@ header{background:linear-gradient(120deg,#13263D 0%,#1F3B5B 45%,#2A4D74 60%,#132
           <div><label class="fld" for="ecaNoEca">N° ECA du bâtiment</label><input id="ecaNoEca" type="text" autocomplete="off"></div>
           <div><label class="fld" for="ecaPolice">N° de police ECA <span style="color:var(--danger)">*</span></label><input id="ecaPolice" type="text" autocomplete="off"></div>
         </div>
-        <div style="height:10px"></div>
+        <details class="eca-more"><summary>Plus de détails <small>parcelle, logements</small></summary>
         <div class="grid">
           <div><label class="fld" for="ecaParcelle">N° de parcelle</label><input id="ecaParcelle" type="text" autocomplete="off"></div>
           <div><label class="fld" for="ecaNbLog">Logements / tableaux concernés</label><input id="ecaNbLog" type="text" autocomplete="off"></div>
         </div>
+        </details>
       </div>
     </section>
 
@@ -2275,7 +2366,7 @@ header{background:linear-gradient(120deg,#13263D 0%,#1F3B5B 45%,#2A4D74 60%,#132
           <div><label class="fld" for="ecaReqAdr">Adresse</label><input id="ecaReqAdr" type="text" autocomplete="off"></div>
           <div><label class="fld" for="ecaReqNpa">NPA Localité</label><input id="ecaReqNpa" type="text" autocomplete="off"></div>
         </div>
-        <div style="height:10px"></div>
+        <details class="eca-more"><summary>Plus de détails <small>téléphone, e-mail, statut, TVA</small></summary>
         <div class="grid">
           <div><label class="fld" for="ecaReqTel">Téléphone</label><input id="ecaReqTel" type="text" inputmode="tel" autocomplete="off"></div>
           <div><label class="fld" for="ecaReqMail">E-mail</label><input id="ecaReqMail" type="text" inputmode="email" autocomplete="off"></div>
@@ -2285,15 +2376,19 @@ header{background:linear-gradient(120deg,#13263D 0%,#1F3B5B 45%,#2A4D74 60%,#132
           <div><label class="fld" for="ecaStatut">Statut</label><select id="ecaStatut"><option value=""></option><option>Propriétaire</option><option>Locataire</option><option>Exploitant</option></select></div>
           <div><label class="fld" for="ecaTva">Commune : récupération TVA</label><select id="ecaTva"><option value="">Sans objet</option><option>Oui</option><option>Non</option></select></div>
         </div>
+        </details>
       </div>
     </section>
 
     <section class="card">
       <h2><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M4.6 7.5l3.5 2M15.9 14.5l3.5 2M4.6 16.5l3.5-2M15.9 9.5l3.5-2"/><circle cx="12" cy="12" r="2.5"/></svg></span> Situation avant travaux</h2>
       <div class="body">
+        <p class="fld" style="margin:0 0 6px">Constat avant travaux</p>
+        <div class="eca-constat">
         <div class="chk"><input id="ecaSch3" type="checkbox"><label for="ecaSch3">Schéma III (neutre faisant office de PE)</label></div>
         <div class="chk"><input id="ecaTextile" type="checkbox"><label for="ecaTextile">Conducteurs à isolation textile / coton</label></div>
         <div class="chk"><input id="ecaPlastique" type="checkbox"><label for="ecaPlastique">Conducteurs à isolation plastique ancienne</label></div>
+        </div>
         <div style="height:8px"></div>
         <label class="fld" for="ecaAnnee">Année de l'installation</label><input id="ecaAnnee" type="text" inputmode="numeric" autocomplete="off">
         <div style="height:10px"></div>
@@ -2310,7 +2405,11 @@ header{background:linear-gradient(120deg,#13263D 0%,#1F3B5B 45%,#2A4D74 60%,#132
         <label class="fld" for="ecaOibtDefauts">Défauts relevés (extrait)</label><textarea id="ecaOibtDefauts" placeholder="Reprendre les points du rapport qui mentionnent le schéma III / les conducteurs"></textarea>
         <h4 class="eca-h4">Photos avant travaux <span data-eca-count="avant"></span></h4>
         <input type="file" accept="image/*" multiple hidden data-eca-photo="avant">
-        <button type="button" class="add" data-eca-photobtn="avant">📷 Ajouter des photos avant</button>
+        <input type="file" accept="image/*" capture="environment" hidden data-eca-cam="avant">
+        <div class="eca-ph-btns">
+          <button type="button" class="add eca-cam" data-eca-cambtn="avant">📷 Prendre une photo</button>
+          <button type="button" class="add" data-eca-photobtn="avant">🖼 Galerie</button>
+        </div>
         <div class="photo-grid eca-grid" data-eca-grid="avant"></div>
       </div>
     </section>
@@ -2325,7 +2424,11 @@ header{background:linear-gradient(120deg,#13263D 0%,#1F3B5B 45%,#2A4D74 60%,#132
         <p class="hint" id="ecaDelai" style="margin:6px 0 0"></p>
         <h4 class="eca-h4">Photos après travaux <span data-eca-count="apres"></span></h4>
         <input type="file" accept="image/*" multiple hidden data-eca-photo="apres">
-        <button type="button" class="add" data-eca-photobtn="apres">📷 Ajouter des photos après</button>
+        <input type="file" accept="image/*" capture="environment" hidden data-eca-cam="apres">
+        <div class="eca-ph-btns">
+          <button type="button" class="add eca-cam" data-eca-cambtn="apres">📷 Prendre une photo</button>
+          <button type="button" class="add" data-eca-photobtn="apres">🖼 Galerie</button>
+        </div>
         <div class="photo-grid eca-grid" data-eca-grid="apres"></div>
       </div>
     </section>
@@ -2344,11 +2447,12 @@ header{background:linear-gradient(120deg,#13263D 0%,#1F3B5B 45%,#2A4D74 60%,#132
           <div><label class="fld" for="ecaRasiNo">RaSi n°</label><input id="ecaRasiNo" type="text" autocomplete="off"></div>
           <div><label class="fld" for="ecaRasiDate">Date du contrôle final</label><input id="ecaRasiDate" type="date"></div>
         </div>
-        <h4 class="eca-h4">Entreprise (registre ESTI)</h4>
+        <details class="eca-more"><summary>Entreprise (registre ESTI) <small>pré-rempli</small></summary>
         <div class="grid">
           <div><label class="fld" for="ecaAutor">N° d'autorisation d'installer</label><input id="ecaAutor" type="text" autocomplete="off"></div>
           <div><label class="fld" for="ecaResp">Responsable technique</label><input id="ecaResp" type="text" autocomplete="off"></div>
         </div>
+        </details>
       </div>
     </section>
 
@@ -2362,8 +2466,10 @@ header{background:linear-gradient(120deg,#13263D 0%,#1F3B5B 45%,#2A4D74 60%,#132
     </section>
 
     <section class="card">
-      <h2><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c3 0 3-10 6-10s3 10 6 10 3-4 6-4"/></svg></span> Signature &amp; export</h2>
+      <h2><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c3 0 3-10 6-10s3 10 6 10 3-4 6-4"/></svg></span> Impression &amp; export</h2>
       <div class="body">
+        <div class="eca-signote"><b>Signature à la main, après impression.</b> Le rapport sort avec deux cases vides : SEVJ (responsable technique) et requérant.</div>
+        <div hidden>
         <p class="hint">Le rapport est signé par le <b>responsable technique</b> (registre ESTI) : <b id="ecaSigNom">Gabriel Hodel</b>. Il entre son mot de passe pour déverrouiller, puis signe. Sans signature, le rapport s'exporte avec une ligne vierge à signer à la main.</p>
         <label class="fld" for="ecaSigPw">Mot de passe du responsable technique</label>
         <div class="pw-wrap">
@@ -2381,9 +2487,10 @@ header{background:linear-gradient(120deg,#13263D 0%,#1F3B5B 45%,#2A4D74 60%,#132
             <button type="button" class="sig-clear" data-clear="eca">Effacer</button>
           </div>
         </div>
+        </div>
         <p class="hint" style="margin:8px 0 0">Dossier préparé par <span id="ecaParName" class="pill">—</span></p>
         <div class="chk" style="margin-top:10px"><input id="ecaAnnexes" type="checkbox" checked><label for="ecaAnnexes">Joindre les PDF chargés en annexe (dossier complet en un fichier)</label></div>
-        <p class="hint" style="margin:4px 0 0">La signature n'est pas enregistrée. Le formulaire de demande ECA et la déclaration de conformité restent à signer à part.</p>
+        <p class="hint" style="margin:4px 0 0">Le formulaire de demande ECA est rempli par le propriétaire : il ne fait pas partie de notre dossier.</p>
       </div>
     </section>
 
@@ -7076,6 +7183,9 @@ function setTab(t){
   const fb=$('#foldAllBtn'); if(fb) fb.hidden=false;
   $('#funcNav').hidden = false;
   $('#collabCard').hidden = false;
+  /* ECA : le tableau de bord du dossier passe en premier, la connexion juste après */
+  { const cc=$('#collabCard'), te=$('#tabEca'), c0=te&&te.querySelector(':scope > section.card');
+    if(ACTIVE_TAB==='eca' && c0) c0.after(cc); else if(cc.parentElement!==$('#chapNav').parentElement) $('#chapNav').after(cc); }
   const ft=$('#funcTitle'); if(ft) ft.textContent=FUNC_TITLES[ACTIVE_TAB]||'';
   document.body.classList.add('in-func'); document.body.dataset.fn=ACTIVE_TAB;
   TABS.forEach(x=>{ $(TAB_EL[x]).hidden = x!==ACTIVE_TAB; $(BAR_EL[x]).hidden = x!==ACTIVE_TAB; });
@@ -9773,7 +9883,8 @@ function importPDF(file){
    s'y rend. Sur grand écran, la même liste devient un menu latéral. */
 function chapCartes(){
   const tab=document.querySelector(TAB_EL[ACTIVE_TAB]); if(!tab) return [];
-  const c=[$('#collabCard')].concat([...tab.querySelectorAll(':scope > section.card')]);
+  const cc=$('#collabCard'), c=[...tab.querySelectorAll(':scope > section.card')];
+  if(cc && !tab.contains(cc)) c.unshift(cc);
   return c.filter(x=> x && !x.hidden && x.querySelector(':scope > h2'));
 }
 function chapNom(card){
@@ -9902,7 +10013,7 @@ new MutationObserver(()=>{ clearTimeout(_icoT); _icoT=setTimeout(()=>uiIcones(do
   },{passive:true,capture:true}));
 })();
 /* ================= Init ================= */
-const APP_VERSION='v168-arbre — Design 3D';
+const APP_VERSION='v169-arbre — ECA plus clair et plus rapide';
 /* ---- Thème clair/sombre ---- */
 const THEME_KEY='sevj_theme';
 function applyTheme(t){ const dark=t==='dark'; document.documentElement.setAttribute('data-theme', dark?'dark':'light');
