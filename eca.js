@@ -39,8 +39,10 @@ const SIMPLE = ['ref','objet','objAdr','objNpa','parcelle','noEca','police','aff
   'reqNom','reqAdr','reqNpa','reqTel','reqMail','statut','tva',
   'annee','descAvant','oibtDate','oibtNo','oibtOrgane','oibtDefauts',
   'debut','fin','offNo','offDate','facNo','facDate',
-  'protoDate','rasiNo','rasiDate','ctrl','autor','resp','remarque'];
-const CHECKS = ['sch3','textile','plastique','annexes'];
+  'protoDate','rasiNo','rasiDate','ctrl','autor','resp','remarque',
+  'dcEnt','dcDesc','dcObjet','dcProprio'];
+const CHECKS = ['sch3','textile','plastique','annexes','dcJoindre'];
+const DC_ENT = 'SEVJ - Société Electrique de la Vallée de Joux SA, Rue du Pont Neuf 24, 1341 L\'Orient';
 
 /* fichiers lourds (gardés en mémoire + IndexedDB) */
 const F = { photos:{avant:[], apres:[]}, pdfs:{} };   // pdfs[k] = {name, buf:Uint8Array}
@@ -379,7 +381,7 @@ function piecesDossier(d){
   const ref=(no,dt)=>[no&&('n° '+no), dt&&('du '+dCH(dt))].filter(Boolean).join(' ');
   const pdf=(k, t, sinon)=>({t, k, s:F.pdfs[k]?'ok':'na', par:F.pdfs[k]?'Annexe':sinon});
   return [
-    {t:'Déclaration de conformité de l\'entreprise', s:'na', par:'SEVJ + requérant'},
+    {t:'Déclaration de conformité de l\'entreprise (signée SEVJ + propriétaire)', s:d.dcJoindre?'ok':'na', par:d.dcJoindre?'Ce dossier, après le rapport':'SEVJ + propriétaire'},
     {t:'Plans et photos avant travaux', s: F.photos.avant.length?'ok':'na', par:'Ce rapport, § 2'},
     pdf('oibt', 'Dernier rapport de contrôle OIBT'+(d.oibtNo||d.oibtDate?' ('+ref(d.oibtNo,d.oibtDate)+')':''), 'Propriétaire'),
     pdf('protocole', 'Protocole d\'essai et de mesure (première vérification)', 'SEVJ'),
@@ -419,7 +421,7 @@ function maj(){
   const card=document.querySelector('.card[data-reqeca="objet"]'); if(card) card.classList.toggle('ok', !!(d.objAdr && (d.noEca||d.police)));
   const b=$('#ecaGenBtn'); if(b) b.disabled=!(currentUser && (d.objAdr||d.reqNom));
   const pn=$('#ecaParName'); if(pn) pn.textContent=currentUser?currentUser.name:'— non connecté —';
-  renderProg(d); ouvrirDetailsRemplis();
+  renderProg(d); ouvrirDetailsRemplis(); dcPlaceholders(d);
 }
 
 /* ======================================================================
@@ -472,7 +474,7 @@ function importBackup(file){
 }
 function reset(){
   if(!confirm('Effacer le dossier ECA en cours (champs, photos et PDF chargés) ?')) return;
-  SIMPLE.forEach(k=>setv(k,'')); CHECKS.forEach(k=>setv(k,false)); setv('annexes',true);
+  SIMPLE.forEach(k=>setv(k,'')); CHECKS.forEach(k=>setv(k,false)); setv('annexes',true); setv('dcJoindre',true);
   setv('autor',SEVJ_AUTORISATION); setv('resp',SEVJ_RESP_TECH);
   F.photos={avant:[],apres:[]}; F.pdfs={};
   document.querySelectorAll('.eca-auto').forEach(e=>e.classList.remove('eca-auto'));
@@ -675,8 +677,67 @@ async function buildPdf(d){
   }
 
   let bytes=new Uint8Array(doc.output('arraybuffer'));
+  if(d.dcJoindre){ try{ bytes=await insererDeclaration(bytes, d); }catch(e){ console.error(e); alert('Déclaration de conformité non ajoutée : '+e.message); } }
   if(annexes.length) bytes=await joindreAnnexes(bytes, annexes);
   return bytes;
+}
+
+
+/* ======================================================================
+   DÉCLARATION DE CONFORMITÉ — formulaire officiel ECA rempli (pdf-lib)
+   ====================================================================== */
+function dcAuto(d){
+  const quoi=[];
+  if(d.sch3) quoi.push('suppression du schéma de mise au neutre III');
+  if(d.textile && d.plastique) quoi.push('remplacement des conducteurs à isolation textile et plastique ancienne');
+  else if(d.textile) quoi.push('remplacement des conducteurs à isolation textile');
+  else if(d.plastique) quoi.push('remplacement des conducteurs à isolation plastique ancienne');
+  const lieu=[d.objet, [d.objAdr,d.objNpa].filter(Boolean).join(', ')].filter(Boolean).join(' - ');
+  const per=(d.debut||d.fin) ? 'Travaux réalisés'+(d.debut?' du '+dCH(d.debut):'')+(d.fin?' au '+dCH(d.fin):'')+'. ' : '';
+  const desc=('Sécurisation électrique'+(quoi.length?' : '+quoi.join(' et '):'')+(lieu?' ('+lieu+')':'')+'. '
+    +per+'Première vérification par SEVJ (protocole d\'essai et de mesure) et contrôle final par un organe de contrôle (rapport de sécurité).').trim();
+  const prop=[[d.reqNom, d.statut?'('+d.statut.toLowerCase()+')':''].filter(Boolean).join(' '), d.reqAdr, d.reqNpa].filter(Boolean).join('\n');
+  return { ent:DC_ENT, desc, objet:d.affect||'', proprio:prop };
+}
+function dcVal(d){
+  const a=dcAuto(d);
+  return { ent:d.dcEnt||a.ent, desc:d.dcDesc||a.desc, objet:d.dcObjet||a.objet, proprio:d.dcProprio||a.proprio,
+           parcelle:d.parcelle||'', bat:[d.noEca&&('Bât. ECA '+d.noEca), d.police&&('Police '+d.police)].filter(Boolean).join(' / ') };
+}
+function dcPlaceholders(d){
+  const a=dcAuto(d);
+  [['dcEnt',a.ent],['dcDesc',a.desc],['dcObjet',a.objet||'ex. : habitation'],['dcProprio',a.proprio||'Nom, adresse, NPA localité']]
+    .forEach(([k,v])=>{ const e=q(k); if(e && e.placeholder!==v) e.placeholder=v; });
+}
+const dcTxt = s => String(s||'').replace(/[—–]/g,'-').replace(/[’‘]/g,"'").replace(/[“”«»]/g,'"').replace(/\r/g,'').replace(/[^\n\x20-\x7EÀ-ÿ°]/g,'');
+async function declarationPdf(d){
+  const { PDFDocument, StandardFonts } = PDFLib;
+  const r=await fetch('eca-declaration-conformite.pdf'); if(!r.ok) throw new Error('formulaire ECA introuvable');
+  const src=await PDFDocument.load(await r.arrayBuffer());
+  const form=src.getForm(), font=await src.embedFont(StandardFonts.Helvetica);
+  const champs={}; form.getFields().forEach(f=>{ champs[f.getName().normalize('NFC')]=f; });
+  const v=dcVal(d);
+  const ecrire=(nom, txt, taille)=>{ const f=champs[nom.normalize('NFC')]; if(!f || !f.setText) return;
+    f.setText(dcTxt(txt)); try{ f.setFontSize(taille); }catch(e){} };
+  ecrire('Nom entreprise', v.ent, 10);
+  ecrire('Description', v.desc, v.desc.length>380 ? 7.5 : v.desc.length>260 ? 8.5 : 9.5);
+  ecrire('Objet-s concerné-s', v.objet, 10);
+  ecrire('Nom proprétaire', v.proprio, 10);
+  ecrire('N° de parcelle', v.parcelle, 10);
+  ecrire('N° de bât', v.bat, 10);
+  const cac=champs['CAC Sécurisation électrique'.normalize('NFC')]; if(cac && cac.check) cac.check();
+  form.updateFieldAppearances(font);
+  form.flatten();
+  return src;
+}
+async function insererDeclaration(bytes, d){
+  if(!window.PDFLib) return bytes;
+  const { PDFDocument } = PDFLib;
+  const out=await PDFDocument.load(bytes);
+  const src=await declarationPdf(d);
+  const pages=await out.copyPages(src, src.getPageIndices());
+  pages.forEach(pg=>out.addPage(pg));
+  return await out.save();
 }
 
 /* Annexes : les PDF d'origine, intacts, chacun tamponné « Annexe n — … » */
@@ -751,6 +812,7 @@ function init(){
   if(!$('#tabEca')) return;
   let d=null; try{ d=JSON.parse(localStorage.getItem(ECA_DRAFT)||'null'); }catch(e){}
   if(d) apply(d); else { setv('annexes',true); setv('autor',SEVJ_AUTORISATION); setv('resp',SEVJ_RESP_TECH); }
+  if(!d || d.dcJoindre===undefined) setv('dcJoindre',true);
   dbLoad();
   SIMPLE.concat(CHECKS).forEach(k=>{ const e=q(k); if(!e) return;
     const h=()=>{ e.classList.remove('eca-auto'); majLater(); save(); };

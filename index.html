@@ -2456,6 +2456,25 @@ details.eca-more .grid+.grid{margin-top:10px}
       </div>
     </section>
 
+    <section class="card" data-reqeca="decl">
+      <h2><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/><path d="M9 14l2 2 4-4"/></svg></span> Déclaration de conformité</h2>
+      <div class="body">
+        <p class="hint">Formulaire officiel de l'ECA, rempli avec les infos du dossier et ajouté juste après le rapport. <b>SEVJ</b> puis le <b>propriétaire</b> le datent et le signent à la main. Les champs vides prennent la valeur proposée (en gris).</p>
+        <div class="chk" style="margin:4px 0 12px"><input id="ecaDcJoindre" type="checkbox" checked><label for="ecaDcJoindre">Ajouter la déclaration de conformité au dossier</label></div>
+        <label class="fld" for="ecaDcEnt">Nom de l'entreprise</label><input id="ecaDcEnt" type="text" autocomplete="off">
+        <div style="height:10px"></div>
+        <label class="fld" for="ecaDcDesc">Description de la mesure</label>
+        <textarea id="ecaDcDesc" rows="4"></textarea>
+        <p class="hint" style="margin:6px 0 0">Type de mesure : <b>Sécurisation électrique</b> (coché automatiquement).</p>
+        <div style="height:10px"></div>
+        <label class="fld" for="ecaDcObjet">Objet(s) concerné(s)</label><input id="ecaDcObjet" type="text" autocomplete="off">
+        <div style="height:10px"></div>
+        <label class="fld" for="ecaDcProprio">Propriétaire / locataire / exploitant et adresse complète</label>
+        <textarea id="ecaDcProprio" rows="3"></textarea>
+        <p class="hint" style="margin:6px 0 0">N° de parcelle et n° de bâtiment ECA / police : repris de la carte <b>Objet concerné</b>.</p>
+      </div>
+    </section>
+
     <section class="card">
       <h2><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h3M13 11h3M8 15h3M13 15h3M8 18.5h8"/></svg></span> Récapitulatif</h2>
       <div class="body">
@@ -2468,7 +2487,7 @@ details.eca-more .grid+.grid{margin-top:10px}
     <section class="card">
       <h2><span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c3 0 3-10 6-10s3 10 6 10 3-4 6-4"/></svg></span> Impression &amp; export</h2>
       <div class="body">
-        <div class="eca-signote"><b>Signature à la main, après impression.</b> Le rapport sort avec deux cases vides : SEVJ (responsable technique) et requérant.</div>
+        <div class="eca-signote"><b>Signature à la main, après impression.</b> Deux documents à signer : le <b>rapport</b> (cases SEVJ et requérant) et la <b>déclaration de conformité</b> (SEVJ puis propriétaire).</div>
         <div hidden>
         <p class="hint">Le rapport est signé par le <b>responsable technique</b> (registre ESTI) : <b id="ecaSigNom">Gabriel Hodel</b>. Il entre son mot de passe pour déverrouiller, puis signe. Sans signature, le rapport s'exporte avec une ligne vierge à signer à la main.</p>
         <label class="fld" for="ecaSigPw">Mot de passe du responsable technique</label>
@@ -2617,6 +2636,7 @@ const COLLABORATORS = [
   {name:"Nathan Y.",      ini:"NY",  appr:true,  hash:"567c8b707a4c234293761c90c5b659c16cf20bce209654ce4cbff354caaa0734"},
   {name:"Bastien Z.",     ini:"BZ",  appr:false, hash:"5ffae342642b80b86ab97eed3988259c791c53ab5855fe646183e8668e7af8b5"},
   {name:"Isabelle Swynghedauw", ini:"IS", appr:false, role:"Service Client", hash:"53b549c4c575b11ba1bce04734a9ad4c96836b299cc707fda141efb73fb19629"},
+  {name:"Norbert Racine", ini:"NR", appr:false, role:"Service Client", hash:"8d673d7a8937374243f1196538665ace8e0f1b371176094062b56498191f65f3"},
   {name:"André Meylan",  ini:"AM", appr:false, role:"ENBAT", hash:"35d058e052b5fe032e3004eec5a16c648f2c6972e2233462915bde7d4227b56a"},
   {name:"Gabriel Hodel", ini:"GH", appr:false, role:"ENBAT", hash:"0d5207b74905cefb268c7f3e666dfd3fe2c70ea37f0ae475db23231cd6372e0c"},
 ];
@@ -10013,7 +10033,7 @@ new MutationObserver(()=>{ clearTimeout(_icoT); _icoT=setTimeout(()=>uiIcones(do
   },{passive:true,capture:true}));
 })();
 /* ================= Init ================= */
-const APP_VERSION='v169-arbre — ECA plus clair et plus rapide';
+const APP_VERSION='v170-arbre — ECA : déclaration de conformité, compte Norbert Racine';
 /* ---- Thème clair/sombre ---- */
 const THEME_KEY='sevj_theme';
 function applyTheme(t){ const dark=t==='dark'; document.documentElement.setAttribute('data-theme', dark?'dark':'light');
