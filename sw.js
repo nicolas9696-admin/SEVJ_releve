@@ -1,7 +1,7 @@
 /* SEVJ · Relevé chantier — service worker (mode hors-ligne)
    ⚠ Après chaque mise à jour de l'app, incrémente la version (CACHE) ci-dessous
    pour forcer le rafraîchissement du cache sur les téléphones. */
-const CACHE = 'sevj-v165-arbre';
+const CACHE = 'sevj-v166-arbre';
 const DELAI_RESEAU = 2500;   // ms d'attente du réseau avant de servir le cache (chantier mal couvert)
 const ASSETS = [
   './',
@@ -11,6 +11,7 @@ const ASSETS = [
   './fiche-travail.pdf',            // gabarit de la fiche de travail (rempli par-dessus)
   './manifest.webmanifest',
   './logo.png',
+  './fonts/inter-var.woff2',        // police de l'interface (Inter, licence OFL)
   './icon-192.png',
   './icon-512.png',
   './icon-512-maskable.png',
