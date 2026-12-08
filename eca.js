@@ -42,7 +42,7 @@ const SIMPLE = ['ref','objet','objAdr','objNpa','parcelle','noEca','police','aff
   'protoDate','rasiNo','rasiDate','ctrl','autor','resp','remarque',
   'dcEnt','dcDesc','dcObjet','dcProprio'];
 const CHECKS = ['sch3','textile','plastique','annexes','dcJoindre'];
-const DC_ENT = 'SEVJ - Société Electrique de la Vallée de Joux SA, Rue du Pont Neuf 24, 1341 L\'Orient';
+const DC_ENT = 'SEVJ';
 
 /* fichiers lourds (gardés en mémoire + IndexedDB) */
 const F = { photos:{avant:[], apres:[]}, pdfs:{} };   // pdfs[k] = {name, buf:Uint8Array}
