@@ -1188,6 +1188,128 @@ main{max-width:1080px}
 .card.collapsed{box-shadow:var(--sh-1)}
 .card:not(.collapsed){box-shadow:var(--sh-2)}
 
+
+/* =====================================================================
+   COUCHE 3D — relief, profondeur et mouvement (CSS 3D pur, hors ligne, léger)
+   ===================================================================== */
+/* fond de page : halos doux aux couleurs SEVJ */
+body::before{content:''; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:radial-gradient(60vmax 50vmax at 110% -10%, rgba(74,123,176,.16), transparent 60%),
+             radial-gradient(50vmax 40vmax at -15% 35%, rgba(224,162,92,.10), transparent 60%),
+             radial-gradient(60vmax 50vmax at 50% 120%, rgba(42,77,116,.10), transparent 60%)}
+:root[data-theme="dark"] body::before{background:radial-gradient(60vmax 50vmax at 110% -10%, rgba(74,123,176,.22), transparent 60%),
+             radial-gradient(50vmax 40vmax at -15% 35%, rgba(224,162,92,.07), transparent 60%)}
+
+/* en-tête : reflet qui passe lentement */
+header{background:linear-gradient(120deg,#13263D 0%,#1F3B5B 45%,#2A4D74 60%,#13263D 100%); background-size:220% 100%; animation:h3Sheen 14s ease-in-out infinite}
+@keyframes h3Sheen{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+
+/* ---------- Bannière d'accueil avec armoire électrique 3D ---------- */
+.home-hero.hero3d{position:relative; display:flex; align-items:center; gap:10px; overflow:hidden; text-align:left;
+  margin:6px 0 4px; padding:22px 18px; min-height:178px; border-radius:20px; color:#fff;
+  background:radial-gradient(120% 140% at 85% 20%, #3C6A9C 0%, #1F3B5B 45%, #13263D 100%);
+  box-shadow:0 22px 40px -22px rgba(19,38,61,.75), inset 0 1px 0 rgba(255,255,255,.12)}
+.hero3d::before{content:''; position:absolute; inset:0; pointer-events:none; opacity:.35;
+  background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);
+  background-size:22px 22px; -webkit-mask-image:radial-gradient(80% 90% at 80% 40%,#000,transparent); mask-image:radial-gradient(80% 90% at 80% 40%,#000,transparent)}
+.hero3d::after{content:''; position:absolute; left:0; right:0; bottom:0; height:3px; background:linear-gradient(90deg,transparent,var(--accent),transparent); opacity:.9}
+.h3-txt{position:relative; z-index:2; flex:1 1 auto; min-width:0}
+.hero3d .hh-over{color:#F3C892}
+.hero3d h1{color:#fff!important; font-size:26px; text-shadow:0 2px 12px rgba(0,0,0,.25)}
+.hero3d p{color:rgba(255,255,255,.75)!important}
+.h3-scene{position:relative; flex:0 0 118px; height:150px; perspective:700px; z-index:1}
+.h3-glow{position:absolute; left:50%; top:46%; width:150px; height:150px; margin:-75px 0 0 -75px; border-radius:50%;
+  background:radial-gradient(circle,rgba(243,200,146,.45),rgba(243,200,146,0) 65%); filter:blur(4px); animation:h3Pulse 4s ease-in-out infinite}
+.cab{--w:78px; --h:108px; --d:30px; position:absolute; left:50%; top:50%; width:var(--w); height:var(--h);
+  margin:calc(var(--h) / -2) 0 0 calc(var(--w) / -2); transform-style:preserve-3d; animation:h3Turn 9s ease-in-out infinite}
+.cf{position:absolute; left:0; top:0; backface-visibility:hidden}
+.cf.front,.cf.back{width:var(--w); height:var(--h)}
+.cf.front{transform:translateZ(calc(var(--d) / 2)); border-radius:5px; background:linear-gradient(160deg,#F4F7FB,#D5DEE9);
+  box-shadow:inset 0 0 0 2px #B9C6D6, inset 0 -6px 10px rgba(19,38,61,.12)}
+.cf.back{transform:rotateY(180deg) translateZ(calc(var(--d) / 2)); background:#8FA2B8}
+.cf.right,.cf.left{width:var(--d); height:var(--h); left:calc((var(--w) - var(--d)) / 2)}
+.cf.right{transform:rotateY(90deg) translateZ(calc(var(--w) / 2)); background:linear-gradient(90deg,#A9B8CA,#7E93AB)}
+.cf.left{transform:rotateY(-90deg) translateZ(calc(var(--w) / 2)); background:linear-gradient(90deg,#7E93AB,#A9B8CA)}
+.cf.top,.cf.bottom{width:var(--w); height:var(--d); top:calc((var(--h) - var(--d)) / 2)}
+.cf.top{transform:rotateX(90deg) translateZ(calc(var(--h) / 2)); background:linear-gradient(#E6ECF3,#C3CFDD)}
+.cf.bottom{transform:rotateX(-90deg) translateZ(calc(var(--h) / 2)); background:#6F849C}
+.cab-in{position:absolute; left:8px; right:8px; top:12px; bottom:18px; display:grid; grid-template-columns:repeat(6,1fr); grid-auto-rows:1fr;
+  gap:6px 2px; padding:5px 4px; border-radius:3px; background:#2B3B4F; box-shadow:inset 0 2px 4px rgba(0,0,0,.4)}
+.cab-in i{position:relative; border-radius:1.5px; background:linear-gradient(#FAFBFD,#DCE3EC); box-shadow:0 1px 0 rgba(0,0,0,.35)}
+.cab-in i::after{content:''; position:absolute; left:28%; right:28%; top:30%; height:34%; border-radius:1px; background:#1F3B5B}
+.cab-in i.on::after{background:#2E9D6A; top:22%}
+.cab-in i.rcd{background:linear-gradient(#FFF6EA,#F0DCC1)}
+.cab-in i.rcd::after{background:var(--accent)}
+.cab-led{position:absolute; right:9px; bottom:7px; width:5px; height:5px; border-radius:50%; background:#3BD18A;
+  box-shadow:0 0 6px 2px rgba(59,209,138,.7); animation:h3Blink 2.4s steps(1) infinite}
+.h3-shadow{position:absolute; left:50%; bottom:2px; width:90px; height:14px; margin-left:-45px; border-radius:50%;
+  background:radial-gradient(ellipse,rgba(0,0,0,.45),transparent 70%); animation:h3Shadow 9s ease-in-out infinite}
+.spark{position:absolute; width:4px; height:4px; border-radius:50%; background:#F3C892; box-shadow:0 0 8px 2px rgba(243,200,146,.8); opacity:0; animation:h3Spark 5s ease-in-out infinite}
+.spark.s1{left:8px; top:30px} .spark.s2{right:4px; top:70px; animation-delay:1.7s} .spark.s3{left:24px; bottom:22px; animation-delay:3.3s}
+@keyframes h3Turn{0%,100%{transform:translateY(0) rotateX(-12deg) rotateY(-32deg)}50%{transform:translateY(-8px) rotateX(-6deg) rotateY(-12deg)}}
+@keyframes h3Shadow{0%,100%{transform:scale(1); opacity:1}50%{transform:scale(.82); opacity:.7}}
+@keyframes h3Pulse{0%,100%{opacity:.55; transform:scale(.95)}50%{opacity:1; transform:scale(1.06)}}
+@keyframes h3Blink{0%,92%{opacity:1}93%,100%{opacity:.25}}
+@keyframes h3Spark{0%,100%{opacity:0; transform:translateY(6px) scale(.6)}40%{opacity:1}70%{opacity:0; transform:translateY(-14px) scale(1)}}
+@media(max-width:360px){.h3-scene{flex-basis:92px; transform:scale(.85)}}
+
+/* ---------- Tuiles en relief, inclinables ---------- */
+.home-tiles{perspective:1000px}
+.tile{position:relative; overflow:hidden; transform-style:preserve-3d; will-change:transform;
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0));
+  transition:transform .35s var(--ease), box-shadow .25s var(--ease), border-color .2s;
+  background:linear-gradient(180deg,var(--surface),var(--surface-2));
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 2px 4px rgba(19,38,61,.05), 0 10px 22px -14px rgba(19,38,61,.35)}
+.tile::before{content:''; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .25s;
+  background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.75), transparent 60%)}
+:root[data-theme="dark"] .tile::before{background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%), rgba(120,170,230,.16), transparent 60%)}
+.tile.tilt{transition:transform .08s linear, box-shadow .25s var(--ease)}
+.tile.tilt::before{opacity:1}
+.tile:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-3px);
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 18px 34px -16px rgba(19,38,61,.45)}
+.tile:active{--ty:1px; transform:perspective(900px) translateY(1px) scale(.985); box-shadow:0 1px 2px rgba(19,38,61,.12)}
+.tile .tx,.tile .arrow{transform:translateZ(18px)}
+/* icônes « bonbon » 3D */
+.tile .ic{position:relative; color:#fff!important; transform:translateZ(30px);
+  background:linear-gradient(145deg, color-mix(in srgb,var(--tile-c) 70%,#fff) 0%, var(--tile-c) 55%, color-mix(in srgb,var(--tile-c) 75%,#000) 100%)!important;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.55), inset 0 -3px 6px rgba(0,0,0,.22), 0 8px 14px -6px color-mix(in srgb,var(--tile-c) 80%,transparent)!important}
+.tile .ic::after{content:''; position:absolute; left:4px; right:4px; top:3px; height:45%; border-radius:9px 9px 14px 14px;
+  background:linear-gradient(rgba(255,255,255,.38),rgba(255,255,255,0)); pointer-events:none}
+.tile .ic svg{filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.tile .ic svg *{stroke:#fff}
+
+/* ---------- Pastilles des cartes en relief ---------- */
+.card>h2 .n{background:linear-gradient(145deg,#4A7BB0,#1F3B5B)!important;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.4), inset 0 -2px 4px rgba(0,0,0,.25), 0 6px 12px -6px rgba(31,59,91,.7)!important}
+.card>h2 .n svg,:root[data-theme="dark"] .card>h2 .n svg{stroke:#fff!important}
+.card>h2 .n svg [fill="#fff"],:root[data-theme="dark"] .card>h2 .n svg [fill="#fff"]{fill:#fff!important}
+.card.req:not(.ok)>h2 .n{background:linear-gradient(145deg,#E06A5E,#A3261B)!important; box-shadow:inset 0 1px 1px rgba(255,255,255,.4), inset 0 -2px 4px rgba(0,0,0,.25), 0 6px 12px -6px rgba(163,38,27,.7)!important}
+.card.req.ok>h2 .n{background:linear-gradient(145deg,#4FBF8B,#1E7A51)!important; box-shadow:inset 0 1px 1px rgba(255,255,255,.4), inset 0 -2px 4px rgba(0,0,0,.25), 0 6px 12px -6px rgba(30,122,81,.7)!important}
+.card{box-shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 2px 4px rgba(19,38,61,.04), 0 12px 26px -18px rgba(19,38,61,.35)}
+.card:not(.collapsed){box-shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 4px 8px rgba(19,38,61,.05), 0 22px 40px -24px rgba(19,38,61,.45)}
+:root[data-theme="dark"] .card,:root[data-theme="dark"] .tile{box-shadow:0 1px 0 rgba(255,255,255,.05) inset, 0 14px 30px -18px rgba(0,0,0,.7)}
+
+/* ---------- Boutons avec épaisseur ---------- */
+.btn-main{background:linear-gradient(180deg,#3C6A9C,#1F3B5B)!important; box-shadow:0 4px 0 #13263D, 0 12px 20px -8px rgba(19,38,61,.6), inset 0 1px 0 rgba(255,255,255,.25)!important;
+  transform:translateY(-2px)}
+.btn-main:active{transform:translateY(2px)!important; box-shadow:0 0 0 #13263D, 0 4px 8px -4px rgba(19,38,61,.5), inset 0 1px 0 rgba(255,255,255,.2)!important}
+.btn-main:disabled{background:var(--surface-3)!important; box-shadow:none!important; transform:none}
+.btn-2{box-shadow:0 3px 0 var(--border-strong), 0 8px 16px -10px rgba(19,38,61,.35)!important; transform:translateY(-2px)}
+.btn-2:active{transform:translateY(1px)!important; box-shadow:0 0 0 var(--border-strong)!important}
+.chap.on{background:linear-gradient(180deg,#3C6A9C,#1F3B5B); box-shadow:0 6px 14px -6px rgba(31,59,91,.7), inset 0 1px 0 rgba(255,255,255,.2)}
+#toTop{background:linear-gradient(145deg,#4A7BB0,#1F3B5B)}
+
+:root[data-theme="dark"] .tile .arrow{background:rgba(255,255,255,.08); color:#C9D6E6}
+:root[data-theme="dark"] .home-vital .hv-t{color:#fff}
+/* entrée en cascade des tuiles */
+#homeScreen .tile{animation:h3In .55s var(--ease) both}
+#homeScreen .home-tiles .tile:nth-child(2){animation-delay:.05s} #homeScreen .home-tiles .tile:nth-child(3){animation-delay:.1s}
+@keyframes h3In{from{opacity:0; transform:perspective(900px) rotateX(18deg) translateY(16px)}to{opacity:1}}
+
+@media (prefers-reduced-motion:reduce){
+  header,.cab,.h3-glow,.h3-shadow,.spark,.cab-led,#homeScreen .tile{animation:none!important}
+  .cab{transform:rotateX(-10deg) rotateY(-26deg)}
+}
 /* ---------- Grand écran : menu latéral des chapitres ---------- */
 @media(min-width:1100px){
   body.in-func main{max-width:1180px; display:grid; grid-template-columns:250px minmax(0,780px);
@@ -1223,10 +1345,21 @@ main{max-width:1080px}
 <main>
   <!-- ================= ÉCRAN D'ACCUEIL ================= -->
   <div id="homeScreen">
-    <div class="home-hero">
-      <div class="hh-over">SEVJ · Outils de chantier</div>
-      <h1>Que veux-tu faire&nbsp;?</h1>
-      <p>Choisis une fonction pour commencer.</p>
+    <div class="home-hero hero3d">
+      <div class="h3-txt">
+        <div class="hh-over">SEVJ · Outils de chantier</div>
+        <h1>Que veux-tu faire&nbsp;?</h1>
+        <p>Choisis une fonction pour commencer.</p>
+      </div>
+      <div class="h3-scene" aria-hidden="true">
+        <div class="h3-glow"></div>
+        <div class="cab">
+          <div class="cf front"><div class="cab-in"><i class="m rcd"></i><i class="m"></i><i class="m on"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m rcd"></i><i class="m"></i><i class="m"></i><i class="m on"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m on"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i></div><span class="cab-led"></span></div>
+          <div class="cf back"></div><div class="cf right"></div><div class="cf left"></div><div class="cf top"></div><div class="cf bottom"></div>
+        </div>
+        <div class="h3-shadow"></div>
+        <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span>
+      </div>
     </div>
     <div id="backupNudge" class="backup-nudge" hidden>
       <span>💾 <b>Sauvegarde recommandée.</b> <span id="backupNudgeTxt"></span> Exporte un fichier <b>.SEVJ</b> (bouton « Sauvegarder » dans chaque fonction) pour ne rien perdre si tu changes ou perds ton téléphone.</span>
@@ -9748,8 +9881,28 @@ let _icoT=0;
 new MutationObserver(()=>{ clearTimeout(_icoT); _icoT=setTimeout(()=>uiIcones(document.querySelector('main')), 60); })
   .observe(document.documentElement, {childList:true, subtree:true, characterData:true});
 
+
+/* ---- Inclinaison 3D des tuiles d'accueil (souris / doigt) ---- */
+(function(){
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function maj(t,e){
+    const r=t.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+    t.style.setProperty('--ry',((x-.5)*10).toFixed(2)+'deg');
+    t.style.setProperty('--rx',((.5-y)*12).toFixed(2)+'deg');
+    t.style.setProperty('--mx',(x*100).toFixed(1)+'%'); t.style.setProperty('--my',(y*100).toFixed(1)+'%');
+  }
+  function fin(t){ t.classList.remove('tilt'); t.style.removeProperty('--rx'); t.style.removeProperty('--ry'); }
+  document.addEventListener('pointermove',e=>{
+    const t=e.target.closest&&e.target.closest('#homeScreen .tile');
+    document.querySelectorAll('#homeScreen .tile.tilt').forEach(o=>{ if(o!==t) fin(o); });
+    if(!t) return; t.classList.add('tilt'); maj(t,e);
+  },{passive:true});
+  ['pointerleave','pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev,e=>{
+    const t=e.target.closest&&e.target.closest('#homeScreen .tile'); if(t) fin(t);
+  },{passive:true,capture:true}));
+})();
 /* ================= Init ================= */
-const APP_VERSION='v167-arbre — Refonte complète du design';
+const APP_VERSION='v168-arbre — Design 3D';
 /* ---- Thème clair/sombre ---- */
 const THEME_KEY='sevj_theme';
 function applyTheme(t){ const dark=t==='dark'; document.documentElement.setAttribute('data-theme', dark?'dark':'light');
